@@ -1,0 +1,111 @@
+# `erdos-142-m03-f5-r4-effective` (v1.0.0)
+
+**Effective Quantitative Sublinear Upper Bound for 4-AP-Free Subsets of $\mathbb{F}_5^n$, Exact Bilinear Schur Operator Norm, All-Group Zero-Fourier Spectral Positivity, and Sharp $(\mathbb{Z}/4\mathbb{Z})^n$ Torsion Threshold in Zero-Mathlib Lean 4**
+
+- **Author:** Alexander Stephen Donahue (`0thernes`)
+- **ORCID:** [0009-0006-8168-9648](https://orcid.org/0009-0006-8168-9648)
+- **Affiliation:** Independent Researcher, Spokane, WA, USA
+- **Repository:** <https://github.com/0thernes/erdos-142-m03-f5-r4-effective>
+- **License:** Code `Apache-2.0` ([LICENSE](LICENSE)); Manuscript & Docs `CC-BY-4.0` ([LICENSE-DOCS](LICENSE-DOCS))
+- **Status:** Research preprint (**not peer reviewed**; AI-assisted under human mathematical direction and audit)
+
+> **Honest Epistemic Boundary:** This repository does **not** solve Erdős Problem #142 (\$10,000), does **not** surpass Green–Tao's (2017) polylogarithmic bound for integer $r_4(N)$ or Green–Tao's (2009/2012) power-type decay for $r_4(\mathbb{F}_5^n)$, and does **not** prove quasipolynomial decay for $r_4(\mathbb{F}_5^n)$. Those grand problems remain explicitly **OPEN**. See [CLAIMS.md](CLAIMS.md) and [LIMITATIONS.md](LIMITATIONS.md).
+
+---
+
+## Executive Summary (4 Crown-Jewel Pillars — Zero Mathlib, Lean 4.36.0)
+
+| Pillar | Target(s) | Core Kernel-Verified Results (`13` proof files, `12,504` lines, `581` theorems/lemmas) |
+|---|---|---|
+| **Pillar 1** | **M03 / F03** | **Unconditional Effective Quantitative $r_4(\mathbb{F}_5^n)$ & Gowers $U^3(\mathbb{F}_5^n)$ Inverse Theorem:** Exact ordered cyclotomic arithmetic $\mathbb{Z}[\phi]$ & $\mathbb{Z}[\zeta_5]$; Witt / Chevalley–Warning maximal isotropic subspace theorem (`exists_isotropic_subspace_f5` for $2m+1 \le n$); unconditional BSG + 5-line Ruzsa–Freiman in $\mathbb{F}_5^{2n}$; exact Darboux symplectic decomposition + 5-line Darboux–Parseval–Cauchy–Schwarz twirl bound; unconditional quantitative $U^3(\mathbb{F}_5^n)$ inverse theorem (`u3_inverse_f5_unconditional`); full Witt-isotropic density-increment iteration proving `r4_F5_effective_sublinear`: $\forall D \ge 1,\; \forall n \ge N_0(D),\; \forall A \subseteq \mathbb{F}_5^n,\; \mathrm{FourAPFree}(n, A) \implies D \cdot |A| < 5^n$ with closed-form threshold $N_0(D) = (3D+8)\cdot 2^{J(D)+1}-3$. |
+| **Pillar 2** | **M03 Barriers** | **Quadric Decoupling, Codimension Barriers & Exact Bilinear Schur Norm:** Exact 3-implies-4 quadric closure (`quadric_3_implies_4_closure`), rank-2 shear interpolation, orthogonality codimension barrier, exact cyclotomic bilinear Schur operator norm (`bilinear_schur_operator_norm_f5`: $\|\sum a(x)b(y)\zeta_5^{x\cdot My}\|^2 \le 5^n |\ker M| \|a\|_2^2 \|b\|_2^2$), and 0-axiom `isotropic_linearization_ceiling`. |
+| **Pillar 3** | **M03 / B18** | **Zero-Fourier All-Group All-Degree Spectral Positivity, $U^{2,r}$ Bridge & B18 Trap-10 Catch:** 3-line physical-space identity `diffConv_pow_sum_eq_sum_sq` proving $\sum_{x \in G} (g \circ g)(x)^j \ge 0$ for EVERY finite abelian group $G$, every integer function $g : G \to \mathbb{Z}$, and EVERY exponent $j \ge 1$ (including all odd $j$); exact Leng–Milićević $U^{2,r}$ bridge (`u2r_one_eq_U2Sum`) & dyadic monotonicity (`u2_le_u2r_dyadic`); forensic refutation of Atlas v66 Trap 10 (`b18_trap10_f5_degeneracy`: `(0,1,2,4)`-free $\iff$ 4-AP-free over $\mathbb{F}_5^n$) contrasted with true affine inequivalence in $\mathbb{F}_7$ (`|AffAut| = 2` vs `3`). |
+| **Pillar 4** | **M18 Torsion** | **Sharp $(\mathbb{Z}/4\mathbb{Z})^n$ Threshold & Universal Quadratic Half-Density Cap:** Exact all-$n$ fiber-difference characterization (`z4_proper4APFree_iff_fiber_disjoint`); universal half-density ceiling $|A| \le 2^{2n-1}+2^{n-1}$ (`r4_z4_universal_upper_bound`) attained at $n = 1, 2, 3$ ($3, 10, 36$) and **strictly impossible for EVERY $n \ge 4$** (`r4_z4_ceiling_sharp_breakdown_ge4`, proved via Skew-Tournament Even-Weight Kernel Injection $2^n - 2 \le 2n \Rightarrow n \le 3$); universal quadratic cap $|\{u : |A_u| \ge 2^{n-1}\}| \le (n+1)^2 + 1$ for **ALL $n \ge 1$** (`r4_z4_half_density_fibers_quadratic_cap`, via Biorthogonal Rank-1 Matrix Trace Injection), forcing strict sub-half-density $|A| < 2^{2n-1}$ for all $n \ge 8$; exact half-density 128-point witness in $(\mathbb{Z}/4\mathbb{Z})^4$ (`128 ≤ r_4((Z/4Z)^4) ≤ 135`, strictly beating $36^{4/3}$ since $128^3 = 2{,}097{,}152 > 1{,}679{,}616 = 36^4$) + supermultiplicativity $r_4((\mathbb{Z}/4\mathbb{Z})^{4k}) \ge 128^k$. |
+
+---
+
+## Module Architecture (`13` Sorry-Free Lean 4.36.0 Proof Files + `Challenge.lean`)
+
+| File | Lines | Theorems | Role |
+|---|---:|---:|---|
+| `M03Effective/ZPhiZeta5.lean` | 1,332 | 166 | Exact $\mathbb{Z}[\phi]$ & $\mathbb{Z}[\zeta_5]$, Cauchy–Schwarz, Hölder-4 |
+| `M03Effective/F5Vec.lean` | 1,715 | 139 | $\mathbb{F}_5^n$ DFT, Parseval, Fourier inversion, Witt isotropic subspaces |
+| `M03Effective/AdditiveCore.lean` | 1,882 | 76 | Unconditional Ruzsa triangle/covering, Petridis, Plünnecke–Ruzsa, BSG |
+| `M03Effective/GowersU3F5.lean` | 1,751 | 43 | Gowers $U^2, U^3$, 3-AP/4-AP gvN, weighted $\mathbb{Z}[\zeta_5]$ C–S, phase-graph energy |
+| `M03Effective/BSGAndRuzsaFreiman.lean` | 838 | 18 | 5-line Ruzsa–Freiman in $\mathbb{F}_5^{2n}$, subspace section, affine map |
+| `M03Effective/DarbouxSymplecticTwirl.lean` | 1,454 | 17 | Exact Darboux decomposition, 5-line symplectic twirl, $U^3(\mathbb{F}_5^n)$ inverse theorem |
+| `M03Effective/R4F5Effective.lean` | 471 | 11 | Witt density increment & `r4_F5_effective_sublinear` (`N0_closed_form`) |
+| `M03Effective/QuadricDecouplingAndBarriers.lean` | 438 | 11 | Quadric closure, shear, codimension barrier, exact Bilinear Schur norm |
+| `M03Effective/KelleyMekaU2rAndB18.lean` | 339 | 12 | Zero-Fourier all-group positivity, $U^{2,r}$ dyadic bridge, B18 $\mathbb{F}_5$/$\mathbb{F}_7$ |
+| `M03Effective/Z4TorsionSharpThreshold.lean` | 2,059 | 75 | $(\mathbb{Z}/4\mathbb{Z})^n$ sharp threshold, $(n+1)^2+1$ cap, exact $3,10,36$, $128$-pt $n=4$ |
+| `M03Effective.lean` | 103 | 8 | Root aggregator, 4 `NonVacuity` witnesses & 4 `AdversarialTests` |
+| `Solution.lean` | 58 | 5 | Zero-sorry Palomar discharge matching `Challenge.lean` |
+| `VerifyAxioms.lean` | 64 | — | `#print axioms` audit across 42 exported crown declarations |
+| **Total (proof files)** | **12,504** | **581** | **527 public theorems; 0 `sorry`; 0 `native_decide`; 0 Mathlib** |
+
+---
+
+## Independent Verification & Verbatim Axiom Output
+
+Reproduce everything from scratch on any machine with Lean 4.36.0 and Python 3.9+ (see [REPLICATION.md](REPLICATION.md)):
+
+```bash
+lake build M03Effective Solution VerifyAxioms
+lake env lean -DwarningAsError=true VerifyAxioms.lean
+lake env leanchecker --fresh M03Effective
+lake env leanchecker --fresh Solution
+python3 -I -B scripts/verify_m03.py
+```
+
+Verbatim output of `lake env lean -DwarningAsError=true VerifyAxioms.lean` ([audit_artifacts/verify_axioms_output.txt](audit_artifacts/verify_axioms_output.txt)):
+
+```text
+'M03Effective.exists_isotropic_subspace_f5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M03Effective.fourAPFree_large_U3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M03Effective.u3_to_phase_graph_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M03Effective.phase_graph_to_affine_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M03Effective.darboux_decomposition_f5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M03Effective.symplectic_twirl_bound_f5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M03Effective.u3_inverse_f5_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M03Effective.quadratic_correlation_to_affine_increment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M03Effective.r4_F5_effective_sublinear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M03Effective.r4_F5_sublinear_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M03Effective.QuadPoly.quadric_3_implies_4_closure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M03Effective.QuadPoly.rank2_shear_interpolation_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M03Effective.QuadPoly.quadric_grid_single_vector_factorization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'M03Effective.QuadPoly.orthogonality_codimension_barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M03Effective.bilinear_schur_operator_norm_f5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M03Effective.isotropic_linearization_ceiling' does not depend on any axioms
+'M03Effective.diffConv_pow_sum_eq_sum_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M03Effective.spectral_positivity_all_groups_all_j' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M03Effective.u2r_one_eq_U2Sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M03Effective.u2_le_u2r_dyadic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M03Effective.b18_trap10_f5_degeneracy' depends on axioms: [propext, Quot.sound]
+'M03Effective.b18_f7_affine_inequivalent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M03Effective.b18_f7_automorphism_orders' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M03Effective.Z4Threshold.z4_proper4APFree_iff_fiber_disjoint' depends on axioms: [propext, Quot.sound]
+'M03Effective.Z4Threshold.r4_z4_universal_upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M03Effective.Z4Threshold.half_density_missing_diff_hyperplane' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'M03Effective.Z4Threshold.r4_z4_ceiling_sharp_breakdown_ge4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M03Effective.Z4Threshold.r4_z4_half_density_fibers_quadratic_cap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'M03Effective.Z4Threshold.r4_z4_strict_subhalf_ge8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M03Effective.Z4Threshold.r4_z4_1_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M03Effective.Z4Threshold.r4_z4_2_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M03Effective.Z4Threshold.r4_z4_3_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M03Effective.Z4Threshold.r4_z4_4_ge_128' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M03Effective.Z4Threshold.z4_supermultiplicative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M03Effective.Z4Threshold.r4_z4_4k_ge_128_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M03Challenge.challenge_r4_F5_effective_sublinear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M03Challenge.challenge_bilinear_schur_operator_norm_f5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M03Challenge.challenge_spectral_positivity_all_groups_all_j' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M03Challenge.challenge_b18_f5_degeneracy_and_f7_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M03Challenge.challenge_z4_sharp_threshold_and_quadratic_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M03Effective.nonvacuity_f5_4ap_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M03Effective.adversarial_z4_dim4_cannot_hit_136' depends on axioms: [propext, Classical.choice, Quot.sound]
+```

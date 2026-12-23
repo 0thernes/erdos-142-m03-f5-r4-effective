@@ -1,0 +1,11 @@
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+Copyright (c) 2026 Alexander Stephen Donahue (ORCID: 0009-0006-8168-9648)
+
+Manuscripts, white papers, PDFs, documentation, and figures in `paper/`, `dist/`,
+and Markdown documentation files in this repository are licensed under the
+Creative Commons Attribution 4.0 International License (CC BY 4.0):
+https://creativecommons.org/licenses/by/4.0/
+
+Source code (`M03Effective/`, `*.lean`, `scripts/`, `.github/`) is licensed
+under Apache-2.0 (see `LICENSE`).

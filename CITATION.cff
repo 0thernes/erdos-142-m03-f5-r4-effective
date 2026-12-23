@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this Lean 4 formalization, exact oracle, or white paper, please cite it as below."
+type: software
+title: "Effective Quantitative Sublinear Upper Bound for 4-AP-Free Subsets of F_5^n, Exact Bilinear Schur Norm, All-Group Zero-Fourier Spectral Positivity, and Sharp (Z/4Z)^n Torsion Threshold in Zero-Mathlib Lean 4"
+version: "1.0.0"
+date-released: "2026-12-23"
+authors:
+  - family-names: "Donahue"
+    given-names: "Alexander Stephen"
+    orcid: "https://orcid.org/0009-0006-8168-9648"
+    affiliation: "Independent Researcher, Spokane, WA, USA"
+    email: "0_0@0thernes.art"
+repository-code: "https://github.com/0thernes/erdos-142-m03-f5-r4-effective"
+url: "https://github.com/0thernes/erdos-142-m03-f5-r4-effective"
+license: "Apache-2.0"
+keywords:
+  - "Erdos Problem 142"
+  - "Szemeredi theorem"
+  - "4-term arithmetic progressions"
+  - "Gowers U^3 inverse theorem"
+  - "quadratic Fourier analysis"
+  - "Darboux symplectic decomposition"
+  - "finite abelian torsion groups"
+  - "Lean 4"
+  - "formal verification"

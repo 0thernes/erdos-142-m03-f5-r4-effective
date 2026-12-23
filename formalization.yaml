@@ -1,0 +1,40 @@
+schema_version: "1.0"
+name: "erdos-142-m03-f5-r4-effective"
+version: "1.0.0"
+title: "Effective Quantitative Sublinear Upper Bound for 4-AP-Free Subsets of F_5^n, Exact Bilinear Schur Norm, All-Group Zero-Fourier Spectral Positivity, and Sharp (Z/4Z)^n Torsion Threshold in Zero-Mathlib Lean 4"
+author:
+  name: "Alexander Stephen Donahue"
+  short_name: "Alexander S. Donahue"
+  orcid: "0009-0006-8168-9648"
+  affiliation: "Independent Researcher, Spokane, WA, USA"
+  email: "0_0@0thernes.art"
+  handle: "0thernes"
+repository: "https://github.com/0thernes/erdos-142-m03-f5-r4-effective"
+license:
+  code: "Apache-2.0"
+  documentation: "CC-BY-4.0"
+lean:
+  toolchain: "leanprover/lean4:v4.36.0"
+  mathlib: false
+  auto_implicit: false
+  warning_as_error: true
+  challenge_file: "Challenge.lean"
+  solution_file: "Solution.lean"
+  verify_axioms_file: "VerifyAxioms.lean"
+  comparator_config: "comparator.json"
+  permitted_axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+epistemic_scope:
+  grand_problem_solved: false
+  erdos_142_status: "OPEN"
+  integer_r4_polylog_wall_status: "OPEN (Green-Tao 2017 remains best published bound)"
+  f5_quasipolynomial_r4_status: "OPEN"
+  peer_reviewed: false
+  ai_assisted: true
+targets:
+  - "M03 (4-AP / Gowers U^3 / Quadratic Fourier Analysis)"
+  - "F03 (Quantitative Gowers U^3(F_5^n) Inverse Theorem)"
+  - "B18 (Atlas v66 Trap 10 — F_5 (0,1,2,4) Degeneracy & F_7 Separation)"
+  - "M18 (Torsion (Z/4Z)^n Proper-4-AP Sharp Threshold & Biorthogonal Cap)"

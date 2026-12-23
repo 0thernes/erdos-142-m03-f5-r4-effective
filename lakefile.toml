@@ -1,0 +1,16 @@
+name = "erdos-142-m03-f5-r4-effective"
+version = "1.0.0"
+defaultTargets = ["M03Effective"]
+
+[leanOptions]
+autoImplicit = false
+warningAsError = true
+
+[[lean_lib]]
+name = "M03Effective"
+
+[[lean_lib]]
+name = "VerifyAxioms"
+
+[[lean_lib]]
+name = "Solution"

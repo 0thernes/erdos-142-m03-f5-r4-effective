@@ -1,0 +1,21 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorems": [
+    "M03Challenge.challenge_r4_F5_effective_sublinear",
+    "M03Challenge.challenge_bilinear_schur_operator_norm_f5",
+    "M03Challenge.challenge_spectral_positivity_all_groups_all_j",
+    "M03Challenge.challenge_b18_f5_degeneracy_and_f7_separation",
+    "M03Challenge.challenge_z4_sharp_threshold_and_quadratic_cap"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "forbid_sorry": true,
+  "forbid_native_decide": true,
+  "forbid_custom_axioms": true,
+  "lean_toolchain": "leanprover/lean4:v4.36.0",
+  "mathlib_dependency": false
+}

@@ -1,0 +1,645 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[margin=1.0in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{placeins}
+\usepackage{microtype}
+\usepackage[obeyspaces,spaces]{url}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\DeclareRobustCommand{\code}[1]{{\ttfamily\small #1}}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+
+\title[Effective $r_4(\F_5^n)$, Bilinear Schur Norm, and $(\Z/4\Z)^n$ Sharp Threshold]{%
+  Effective Quantitative Sublinear Upper Bound for 4-AP-Free Subsets of $\F_5^n$,
+  Exact Bilinear Schur Norm, All-Group Zero-Fourier Spectral Positivity,
+  and Sharp $(\Z/4\Z)^n$ Torsion Threshold in Zero-Mathlib Lean~4}
+
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington, USA}
+\email{0\_0@0thernes.art}
+\thanks{ORCID: \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}.
+  Research handle: \code{0thernes}. Source repository and frozen release artifacts:
+  \url{https://github.com/0thernes/erdos-142-m03-f5-r4-effective}.
+  Preprint dated December 23, 2026; not peer reviewed; AI-assisted under human mathematical direction and kernel verification.}
+
+\subjclass[2020]{Primary 11B25; Secondary 11B30, 05D10, 68V20}
+\keywords{Erd\H{o}s Problem \#142, four-term arithmetic progressions, Gowers $U^3$ inverse theorem,
+  quadratic Fourier analysis, Darboux symplectic decomposition, torsion groups, Lean~4 formal verification}
+
+\begin{document}
+
+\begin{abstract}
+We present a completely self-contained, zero-Mathlib Lean~4.36.0 formalization
+(\code{13} sorry-free proof files, \code{12,504} lines, \code{581} verified theorems/lemmas,
+\code{42/42} exported crown declarations audited strictly within
+\code{[propext, Classical.choice, Quot.sound]}, accepted by \code{lake env leanchecker --fresh},
+and cross-checked by an AST-audited zero-float exact-arithmetic Python oracle)
+spanning four interlocking pillars of Target~M03 (4-term arithmetic progressions,
+Gowers $U^3$ norms, and quadratic Fourier analysis) and Target~M18 ($2$-torsion groups)
+in the Erd\H{o}s Problem~\#142 research program:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Effective Quantitative $r_4(\F_5^n)$ and Gowers $U^3(\F_5^n)$ Inverse Theorem.}
+    Working strictly over exact ordered cyclotomic rings $\Z[\phi]$ and $\Z[\zeta_5]$
+    without real analysis, square roots, or floating-point approximations, we formalize
+    an unconditional quantitative Gowers $U^3(\F_5^n)$ inverse theorem via
+    Balog--Szemer\'{e}di--Gowers, a $5$-line Ruzsa--Freiman theorem in $\F_5^{2n}$,
+    exact Darboux symplectic decomposition, and a $5$-line Darboux--Parseval--Cauchy--Schwarz
+    symplectic twirl bound. Coupled with a constructive Witt / Chevalley--Warning maximal
+    isotropic subspace theorem ($2m+1 \le n$) and affine density-increment iteration,
+    this yields the unconditional effective sublinear upper bound: for every integer $D \ge 1$,
+    every dimension $n \ge N_0(D) := (3D+8)\cdot 2^{J(D)+1} - 3$, and every 4-AP-free subset
+    $A \subseteq \F_5^n$, we have $D \cdot |A| < 5^n$.
+  \item \textbf{Quadric Decoupling, Codimension Barriers, and Exact Bilinear Schur Norm.}
+    We formalize $3$-implies-$4$ quadric closure, rank-$2$ shear interpolation,
+    the orthogonality codimension barrier, the $0$-axiom isotropic linearization ceiling,
+    and the exact cyclotomic bilinear Schur operator norm inequality
+    $\left|\sum_{x,y \in \F_5^n} a(x)b(y)\zeta_5^{x \cdot My}\right|^2 \le 5^n |\ker M| \norm{a}_2^2 \norm{b}_2^2$.
+  \item \textbf{Zero-Fourier All-Group Spectral Positivity, $U^{2,r}$ Bridge, and B18 Trap-10 Catch.}
+    We prove a $3$-line physical-space sum-of-squares identity establishing
+    $\sum_{x \in G} (g \circ g)(x)^j \ge 0$ for every finite abelian group $G$,
+    every $g : G \to \Z$, and every integer $j \ge 1$ (including all odd $j$),
+    together with the Leng--Mili\'{c}evi\'{c} $U^{2,r}$ dyadic monotonicity bridge
+    and a forensic refutation of Atlas v66 Trap~10: over $\F_5^n$, the skewed pattern
+    $(0,1,2,4)$ is shift-identical to $(0,1,2,3)$, whereas over $\F_7$ the two patterns
+    are genuinely affine-inequivalent with $|\mathrm{AffAut}| = 2$ versus $3$.
+  \item \textbf{Exact Sharp Threshold and Universal Quadratic Fiber Cap in $(\Z/4\Z)^n$.}
+    We establish the exact all-$n$ parity-fiber characterization of proper 4-AP-free
+    subsets $A \subseteq (\Z/4\Z)^n$ and prove the universal ceiling
+    $|A| \le 2^{2n-1} + 2^{n-1}$. We prove exact attainment for $n \in \{1,2,3\}$
+    ($r_4(\Z/4\Z) = 3$, $r_4((\Z/4\Z)^2) = 10$, $r_4((\Z/4\Z)^3) = 36$),
+    strict impossibility $|A| < 2^{2n-1} + 2^{n-1}$ for \emph{every} $n \ge 4$ via a
+    Skew-Tournament Even-Weight Kernel Injection ($2^n - 2 \le 2n \Rightarrow n \le 3$),
+    a universal quadratic cap $|\{u \in \F_2^n : |A_u| \ge 2^{n-1}\}| \le (n+1)^2 + 1$
+    for \emph{every} $n \ge 1$ via a Biorthogonal Rank-$1$ Matrix Trace Injection
+    (forcing $|A| < 2^{2n-1}$ for all $n \ge 8$), and an explicit $128$-point half-density
+    witness in $(\Z/4\Z)^4$ pinning $128 \le r_4((\Z/4\Z)^4) \le 135$ and lifting via
+    supermultiplicativity to $r_4((\Z/4\Z)^{4k}) \ge 128^k$, strictly beating the
+    $n=3$ base ($128^3 = 2{,}097{,}152 > 1{,}679{,}616 = 36^4$).
+\end{enumerate}
+\textbf{Explicit Epistemic Boundary.} Erd\H{o}s Problem~\#142, the integer $r_4(N)$ polylogarithmic
+wall of Green--Tao (2017), and quasipolynomial decay for $r_4(\F_5^n)$ remain strictly \textbf{OPEN}
+and are not claimed solved here.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Honest Scope}
+
+Let $r_k(G)$ denote the maximum cardinality of a subset $A$ of a finite abelian group $G$
+containing no nontrivial $k$-term arithmetic progression $x, x+d, \dots, x+(k-1)d$
+(with $d \ne 0$ when $\gcd(|G|, (k-1)!) = 1$, and proper distinct-element progressions
+$2d \ne 0$ in $(\Z/4\Z)^n$ for $k=4$).
+Following Gowers's breakthrough introduction of the $U^3$ uniformity norms~\cite{Gowers1998,Gowers2001},
+Green and Tao established quantitative $U^3$ inverse theorems over finite vector spaces~\cite{GreenTao2008}
+and subsequently proved $r_4(\F_5^n) \ll 5^n / n^c$~\cite{GreenTao2009,GreenTao2012}
+and the integer bound $r_4(N) \ll N / (\log N)^c$~\cite{GreenTao2017}.
+Recent work by Kelley and Meka~\cite{KelleyMeka2023} achieved quasipolynomial bounds for
+$3$-term progressions ($k=3$), Karam~\cite{Karam2026} established exponentially small density
+for $4$-AP-free subsets of $(\Z/4\Z)^n$ via an order-$4$ tensor rank, and
+Leng--Mili\'{c}evi\'{c}~\cite{LengMilicevic2026a,LengMilicevic2026b} developed inverse theory
+for Kelley--Meka uniformity norms toward quasipolynomial quadratic ($U^3$) structure.
+In formal mathematics, existing finite-field Roth ($k=3$) formalizations rely heavily on
+Mathlib's complex analysis and measure theory, while zero-Mathlib kernel-checked proofs of
+effective $r_4(\F_5^n)$ bounds via full quadratic Fourier analysis ($U^3$ inverse theory,
+Balog--Szemer\'{e}di--Gowers, Ruzsa--Freiman, Darboux symplectic decomposition, and Witt
+isotropic subspaces) have remained absent.
+
+This paper documents a standalone, zero-Mathlib Lean~4.36.0 library (\code{M03Effective})
+addressing four complementary fronts:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Section~\ref{sec:pillar1} (Pillar~1 — Targets M03/F03):} A complete,
+    zero-float, zero-square-root formalization of the quantitative Gowers $U^3(\F_5^n)$
+    inverse theorem and an unconditional effective sublinear bound for $r_4(\F_5^n)$ with
+    explicit closed-form dimension threshold $N_0(D)$.
+  \item \textbf{Section~\ref{sec:pillar2} (Pillar~2 — Target M03 Barriers):} Exact algebraic
+    decoupling laws for quadratic varieties, codimension barriers, and the exact cyclotomic
+    bilinear Schur operator norm over $\F_5^n$.
+  \item \textbf{Section~\ref{sec:pillar3} (Pillar~3 — Target M03/B18):} A $3$-line
+    zero-Fourier proof of all-group all-degree spectral positivity, the $U^{2,r}$ dyadic bridge,
+    and a forensic refutation of the $\F_5$ $(0,1,2,4)$ non-palindromic degeneracy together
+    with exact $\F_7$ separation.
+  \item \textbf{Section~\ref{sec:pillar4} (Pillar~4 — Target M18 Torsion):} Complete sharp
+    threshold theory for proper $4$-AP-free sets in $(\Z/4\Z)^n$, resolving exact attainment
+    at $n \in \{1,2,3\}$, universal strict breakdown at all $n \ge 4$, a universal quadratic
+    cap $(n+1)^2 + 1$ on half-density fibers for all $n \ge 1$, strict sub-half-density for
+    all $n \ge 8$, and an explicit $128$-point witness at $n = 4$ improving the asymptotic
+    supermultiplicative lower base beyond $36^{1/3}$.
+\end{itemize}
+
+\begin{remark}[Strict Epistemic Boundaries]
+We explicitly separate what is kernel-checked from what remains open:
+(i)~Pillar~1 formalizes the finite-field $r_4(\F_5^n) = o(5^n)$ theorem constructively with
+an explicit double-exponential dimension threshold $N_0(D)$ (equivalently inverse density
+$\gg 1/(\log\log n)^c$); Green--Tao's power-type bound $5^n / n^c$~\cite{GreenTao2012} is
+sharper asymptotically, and quasipolynomial $r_4(\F_5^n)$ remains open.
+(ii)~Erd\H{o}s Problem~\#142 and integer $r_4(N)$ beyond Green--Tao (2017)~\cite{GreenTao2017}
+remain open.
+(iii)~For $(\Z/4\Z)^n$, our theorems determine $r_4$ exactly for $n \in \{1,2,3\}$ ($3, 10, 36$),
+pin $128 \le r_4((\Z/4\Z)^4) \le 135$, and prove strict ceiling breakdown for all $n \ge 4$
+and strict sub-half-density for all $n \ge 8$, while exact values for $n \ge 4$ and the
+asymptotic exponential base in $[2^{7/4}, 4)$ remain open.
+\end{remark}
+
+\FloatBarrier
+
+\section{Pillar 1: Zero-Mathlib Gowers \texorpdfstring{$U^3(\F_5^n)$}{U3(F5n)} Inverse Theorem and Effective \texorpdfstring{$r_4(\F_5^n)$}{r4(F5n)}}
+\label{sec:pillar1}
+
+\subsection{Exact Ordered Cyclotomic Arithmetic Without Real Analysis}
+To eliminate floating-point numbers, real-analytic limits, and Mathlib entirely, we work inside
+two exact integer rings built from scratch in \code{M03Effective/ZPhiZeta5.lean}:
+\[
+  \Z[\phi] := \{a + b\phi : a,b \in \Z,\; \phi^2 = \phi + 1\}, \qquad
+  \Z[\zeta_5] := \Z[\omega] / (1 + \omega + \omega^2 + \omega^3 + \omega^4).
+\]
+Positivity in $\Z[\phi]$ is exact integer arithmetic: since $\phi = (1+\sqrt{5})/2$,
+$a + b\phi \ge 0$ holds if and only if $(2a + b) + b\sqrt{5} \ge 0$, decided via
+integer sign comparisons and $5b^2$ versus $(2a+b)^2$.
+Conjugation $\overline{\omega^k} = \omega^{5-k}$ maps $|z|^2 := z\overline{z}$ into the
+nonnegative cone $\Z[\phi]_{\ge 0}$ (\code{Zeta5.normSq\_nonneg}).
+All Fourier transforms, Parseval identities, Cauchy--Schwarz inequalities, and fourth-moment
+H\"{o}lder bounds are proved with cleared denominators directly in $\Z[\phi]$ and $\Z[\zeta_5]$.
+
+\subsection{Constructive Witt / Chevalley--Warning Maximal Isotropic Subspaces}
+A symmetric matrix $S \in M_n(\F_5)$ defines a quadratic form $Q(v) = v^{\mathsf{T}} S v$.
+When $n \ge 3$, every symmetric bilinear form on $\F_5^n$ admits a nonzero isotropic vector:
+after diagonalizing onto a $3$-dimensional subspace, if no diagonal entry vanishes then the
+sets $\{a_0 x^2 : x \in \F_5\}$ and $\{-a_1 y^2 - a_2 : y \in \F_5\}$ each have cardinality
+$3$ inside $\F_5$, forcing an intersection by $3 + 3 > 5$ pigeonhole.
+Inductively restricting to the orthogonal complement $\{v : v^{\mathsf{T}} S e = 0\}$ yields:
+
+\begin{theorem}[Witt Maximal Isotropic Subspace; \code{exists\_isotropic\_subspace\_f5}]
+For all $m, n \in \N$ with $2m + 1 \le n$ and every symmetric matrix $S \in M_n(\F_5)$,
+there exists an injective $\F_5$-linear embedding $\Phi : \F_5^m \hookrightarrow \F_5^n$
+whose image is totally isotropic for $S$:
+\[
+  \Phi(u)^{\mathsf{T}} S \Phi(v) = 0 \qquad \forall u, v \in \F_5^m.
+\]
+\end{theorem}
+
+\subsection{Quantitative Gowers \texorpdfstring{$U^3(\F_5^n)$}{U3(F5n)} Inverse Theorem}
+Let $A \subseteq \F_5^n$ be $4$-AP-free (\code{FourAPFree n A}) with $|A| \ge 5^n / D$
+($D \ge 1$), and let $f(x) := 5^n \mathbf{1}_A(x) - |A|$ be the cleared-denominator balanced
+function (\code{bal5}).
+Three successive Cauchy--Schwarz steps establish the generalized von Neumann inequality
+\code{gvN\_4ap\_F5} and yield large $U^3$ energy (\code{fourAPFree\_large\_U3}):
+\[
+  2^{16} D^{32} \cdot U^3(f) \;\ge\; (5^n)^{12},
+\]
+where $U^3(f) := \sum_{x,h_1,h_2,h_3 \in \F_5^n} \prod_{\varepsilon \in \{0,1\}^3} f(x + \varepsilon \cdot h)$.
+The inverse pipeline proceeds unconditionally through four Lean modules:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Weighted Cyclotomic Cauchy--Schwarz \& Phase-Graph Energy (\code{GowersU3F5.lean}).}
+    Rewriting $U^3(f) = \sum_h \|\widehat{\Delta_h f}\|_4^4$ and avoiding square roots via
+    a self-dual weighted Cauchy--Schwarz lemma (\code{zeta5\_weighted\_cauchy\_schwarz}),
+    we extract a popular frequency set $H \subseteq \F_5^n$ and phase map $\varphi : H \to \F_5^n$
+    (\code{u3\_to\_phase\_graph\_energy}) satisfying $2M|H| \ge 5^n$ and
+    $|H|^3 \le 32 M^5 E_+(H, \varphi)$.
+  \item \textbf{BSG \& $5$-Line Ruzsa--Freiman} (\code{AdditiveCore.lean}, \code{BSGAndRuzsaFreiman.lean}).
+    Applying \code{balog\_szemeredi\_gowers\_unconditional} (backed by Petridis's subset theorem and
+    Pl\"{u}nnecke--Ruzsa) to the graph $\Gamma = \{(h, \varphi(h)) : h \in H\} \subseteq \F_5^{2n}$
+    and taking the $\F_5$-span of a Ruzsa covering basis gives a $5$-line Ruzsa--Freiman theorem
+    (\code{ruzsa\_freiman\_f5\_pair}: $|W| \le 5^{K^5} K |B|$) and linear section producing an
+    affine map $h \mapsto M h + c$ (\code{phase\_graph\_to\_affine\_map}) agreeing with
+    $\varphi(h)$ on a dense subset.
+  \item \textbf{Darboux Split \& $5$-Line Twirl Bound} (\code{DarbouxSymplecticTwirl.lean}).
+    Decomposing $M = S_{\mathrm{sym}} + K_{\mathrm{skew}}$ over $\F_5$ ($2^{-1} = 3 \pmod 5$),
+    every skew-symmetric matrix $K \in M_n(\F_5)$ admits an exact Darboux isomorphism
+    splitting $\F_5^n \cong \F_5^r \oplus \F_5^r \oplus \ker(K)$ with canonical pairing
+    $u \cdot K v = u_1 \cdot v_2 - u_2 \cdot v_1$ (\code{darboux\_decomposition\_f5}).
+    Parseval on the paired coordinates yields a $5$-line proof of the symplectic twirl bound
+    (\code{symplectic\_twirl\_bound\_f5}):
+    \[
+      \left|\sum_{h, x \in \F_5^n} g(x)\, \overline{g(x+h)}\, \zeta_5^{h \cdot K x}\right|^2
+      \;\le\; 5^{2n} |\ker K| \left(\sum_x |g(x)|^2\right)^2.
+    \]
+    Consequently, large correlation forces $|\ker K|$ large (bounded symplectic rank);
+    pigeonholing onto a coset of $\ker K$ and applying $3$-line Parseval symmetrization
+    eliminates the skew component completely.
+\end{enumerate}
+
+\begin{theorem}[Unconditional Quantitative $U^3(\F_5^n)$ Inverse Theorem]
+\label{thm:u3-inv}
+Let $n \ge 0$, $M \ge 1$, $B \ge 1$, and $f : \F_5^n \to \Z$ satisfy $|f(x)| \le B$ for all $x$
+and $M \cdot U^3(f) \ge (5^n)^4 B^8$. Then there exist a symmetric matrix $S \in M_n(\F_5)$
+and a vector $\xi \in \F_5^n$ such that, in $\Z[\phi]$,
+\[
+  \mathrm{u3InvLoss}(M) \cdot \left|\sum_{x \in \F_5^n} f(x)\, \zeta_5^{x^{\mathsf{T}} S x + \xi \cdot x}\right|^2
+  \;\ge\; (5^n)^2 B^2,
+\]
+where $\mathrm{u3InvLoss}(M) := 8 M^3 (\mathrm{affineLoss}(M))^3$ is explicit
+(proved in \code{DarbouxSymplecticTwirl.lean}, declaration \code{u3\_inverse\_f5\_unconditional}).
+\end{theorem}
+
+\subsection{Affine Density Increment and Effective Sublinear Bound on \texorpdfstring{$r_4(\F_5^n)$}{r4(F5n)}}
+Given a quadratic correlation from Theorem~\ref{thm:u3-inv} with a symmetric matrix $S$,
+Theorem~\code{exists\_isotropic\_subspace\_f5} supplies a totally isotropic subspace
+$V \le \F_5^n$ of dimension $m = \lfloor (n-1)/2 \rfloor$ on which $x^{\mathsf{T}} S x$
+vanishes identically; intersecting with $\ker(\xi)$ yields a subspace $W \le \F_5^n$ of
+dimension $m' = \lfloor (n-3)/2 \rfloor$ on which $x^{\mathsf{T}} S x + \xi \cdot x$ is
+constant on every affine coset $x_0 + W$.
+Since $\sum_{x \in \F_5^n} \mathrm{bal}_A(x) = 0$, the positive excess
+$|\sum_{x_0} \sum_{w \in W} \mathrm{bal}_A(x_0 + w)|$ produces a coset $x_0 + W$ where
+$A' := \{w \in W : x_0 + w \in A\}$ remains $4$-AP-free and increases density by an explicit
+additive step $1 / J(D)$, where $J(D) := 2 D \cdot \mathrm{u3InvLoss}(2^{16} D^{32})$
+(established in \code{quadratic\_correlation\_to\_affine\_increment}).
+Iterating at most $J(D)$ times along the dimension recurrence
+$d_0 = 3D + 5$, $d_{t+1} = 2 d_t + 3$ (closed form $d_t = (3D + 8) 2^t - 3$) cannot exceed
+density $1$, proving:
+
+\begin{theorem}[Effective Quantitative $r_4(\F_5^n)$ Sublinear Bound]
+\label{thm:r4-f5}
+(\code{r4\_F5\_effective\_sublinear})
+Define $N_0(D) := (3D + 8) \cdot 2^{J(D) + 1} - 3$ (\code{N0\_closed\_form}).
+For every integer $D \ge 1$, every dimension $n \ge N_0(D)$, and every $4$-AP-free subset
+$A \subseteq \F_5^n$,
+\[
+  D \cdot |A| < 5^n.
+\]
+\end{theorem}
+
+\FloatBarrier
+
+\section{Pillar 2: Quadric Decoupling, Codimension Barriers, and Exact Bilinear Schur Norm}
+\label{sec:pillar2}
+
+To diagnose why the elementary Witt-isotropic density increment in Section~\ref{sec:pillar1}
+halves the ambient dimension at each step (yielding a double-exponential threshold $N_0(D)$
+rather than polynomial or quasipolynomial decay), \code{M03Effective/QuadricDecouplingAndBarriers.lean}
+formalizes five exact structural laws:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Quadric $3$-Implies-$4$ Closure} (\code{QuadPoly.quadric\_3\_implies\_4\_closure}):
+    For any integer quadratic polynomial $Q(v) = v^{\mathsf{T}} A v + b^{\mathsf{T}} v + c$,
+    $Q(x + 3d) = 3 Q(x + 2d) - 3 Q(x + d) + Q(x)$, so any $3$-point intersection of an AP with
+    $\{Q = 0\}$ forces the $4$th point onto the quadric.
+  \item \textbf{Rank-$2$ Shear Interpolation} (\code{QuadPoly.rank2\_shear\_interpolation\_int}):
+    Exact $4$-point polarization $Q(x+y+z) - Q(x+y) - Q(x+z) - Q(y+z) + Q(x) + Q(y) + Q(z) - Q(0) = 0$.
+  \item \textbf{Orthogonality Codimension Barrier} (\code{QuadPoly.orthogonality\_codimension\_barrier}):
+    Every joint linearization step across $r_0$ quadratic forms along a subspace of dimension $s$
+    incurs codimension at most $r_0 s$, explaining why simultaneous isotropic linearization stalls
+    once $r_0$ grows linearly.
+  \item \textbf{Isotropic Linearization Ceiling} (\code{isotropic\_linearization\_ceiling}, $0$ axioms):
+    Any sequence satisfying $d_{t+1} \le d_t / 2$ drops below $c$ in at most $\lceil \log_2(d_0/c)\rceil$
+    steps, proving rigorously that dimension-halving isotropic increments cannot sustain more than
+    $O(\log n)$ iterations (hence cannot alone reach polynomial or quasipolynomial bounds).
+  \item \textbf{Exact Bilinear Schur Operator Norm over $\F_5^n$} (\code{bilinear\_schur\_operator\_norm\_f5}):
+    Combining $\Z[\zeta_5]$ orthogonality on $\ker(M)$ with shift positivity
+    $\sum_{u \in \ker M}\sum_y |b(y+u) - b(y)|^2 \ge 0$ yields the sharp bound:
+\end{enumerate}
+
+\begin{theorem}[Exact Bilinear Schur Operator Norm]
+\label{thm:schur}
+For every $n \in \N$, every matrix $M \in M_n(\F_5)$, and all functions $a, b : \F_5^n \to \Z[\zeta_5]$,
+\[
+  \left|\sum_{x \in \F_5^n} \sum_{y \in \F_5^n} a(x)\, b(y)\, \zeta_5^{x \cdot My}\right|^2
+  \;\le\; 5^n \cdot |\ker M| \cdot
+  \left(\sum_{x \in \F_5^n} |a(x)|^2\right)
+  \left(\sum_{y \in \F_5^n} |b(y)|^2\right)
+\]
+holds identically in the ordered ring $\Z[\phi]$ (\code{bilinear\_schur\_operator\_norm\_f5}).
+\end{theorem}
+
+\FloatBarrier
+
+\section{Pillar 3: Zero-Fourier Spectral Positivity, \texorpdfstring{$U^{2,r}$}{U2r} Bridge, and B18 Trap-10 Catch}
+\label{sec:pillar3}
+
+\subsection{Zero-Fourier All-Group Spectral Positivity}
+In Kelley--Meka~\cite{KelleyMeka2023} and Leng--Mili\'{c}evi\'{c}~\cite{LengMilicevic2026a},
+positivity of moments $\sum_{x \in G} (g \circ g)(x)^j \ge 0$ for odd $j$ is classically
+derived via Fourier inversion and Plancherel's theorem on $\widehat{G}$, requiring complex roots
+of unity. In module \code{KelleyMekaU2rAndB18.lean}, we bypass Fourier analysis completely
+and prove an exact physical-space sum-of-squares identity valid over \emph{every} finite abelian
+group $G$ and \emph{every} integer exponent $j = m + 1 \ge 1$:
+
+\begin{theorem}[Zero-Fourier All-Group Spectral Positivity]
+\label{thm:spectral-pos}
+Let $(G, +)$ be any finite abelian group with translation-invariant enumeration, let $g : G \to \Z$,
+and let $(g \circ g)(x) := \sum_{a \in G} g(a) g(a+x)$. Then for every $m \in \N$ ($j = m + 1 \ge 1$),
+\[
+  \sum_{x \in G} (g \circ g)(x)^{m+1}
+  \;=\; \sum_{(d_1,\dots,d_m) \in G^m}
+        \left(\sum_{a \in G} g(a) \prod_{i=1}^m g(a + d_i)\right)^2 \;\ge\; 0
+\]
+(\code{diffConv\_pow\_sum\_eq\_sum\_sq} and \code{spectral\_positivity\_all\_groups\_all\_j}).
+\end{theorem}
+\begin{proof}[Proof sketch]
+Expand $(g \circ g)(x)^{m+1} = \sum_{a \in G} \sum_{u_1,\dots,u_m \in G}
+\bigl(g(a)\prod_i g(u_i)\bigr)\bigl(g(a+x)\prod_i g(u_i+x)\bigr)$,
+re-index $b := a + x$ and $d_i := u_i - a$ (using translation invariance of $G$),
+and exchange sums to separate the independent sums over $a$ and $b$.
+\end{proof}
+
+We also formalize the Leng--Mili\'{c}evi\'{c} $U^{2,r}$ energy
+$U^{2,r}(f) := \sum_{h \in G} (f \circ f)(h)^{2r}$, proving exact coincidence with Gowers $U^2$
+at $r=1$ (\code{u2r\_one\_eq\_U2Sum}) and dyadic $L^2$-to-$L^{2^{k+1}}$ monotonicity
+(\code{u2\_le\_u2r\_dyadic}) for all $k \in \N$.
+
+\subsection{Forensic Refutation of B18 Trap 10 Over \texorpdfstring{$\F_5$}{F5} and True Separation Over \texorpdfstring{$\F_7$}{F7}}
+Previous battlespace summaries listed the skewed $4$-point pattern $(0,1,2,4)$ over $\F_5^n$
+as a non-palindromic testbed distinct from $4$-APs. In fact, over $\F_5$ we have $4 \equiv -1 \pmod 5$,
+so shifting $y := x + 4d = x - d$ maps $\{x, x+d, x+2d, x+4d\}$ identically onto $\{y, y+d, y+2d, y+3d\}$:
+
+\begin{theorem}[B18 Forensic Catch]
+\label{thm:b18}
+(\code{b18\_trap10\_f5\_degeneracy}, \code{b18\_f7\_affine\_inequivalent})
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item For every $n \in \N$ and every $A : \F_5^n \to \mathrm{Bool}$,
+    $\mathrm{Skew0124FreeF5}(n, A) \iff \mathrm{FourAPFree}(n, A)$
+    (proved strictly within \code{[propext, Quot.sound]}).
+  \item Over $\F_7$, the patterns $P_{4\mathrm{AP}} = \{0,1,2,3\}$ and $P_{0124} = \{0,1,2,4\}$
+    lie in strictly disjoint $\mathrm{AGL}_1(\F_7)$-orbits, with exact affine automorphism orders
+    $|\mathrm{AffAut}_{\F_7}(P_{4\mathrm{AP}})| = 2$ and
+    $|\mathrm{AffAut}_{\F_7}(P_{0124})| = 3$ (\code{b18\_f7\_automorphism\_orders}).
+\end{enumerate}
+\end{theorem}
+
+\FloatBarrier
+
+\section{Pillar 4: Sharp \texorpdfstring{$(\Z/4\Z)^n$}{(Z/4Z)n} Torsion Threshold and Universal Quadratic Fiber Cap}
+\label{sec:pillar4}
+
+In the $2$-torsion group $(\Z/4\Z)^n$, any step $d$ with $2d = 0$ generates a degenerate
+$2$-point sequence $x, x+d, x, x+d$. A subset $A \subseteq (\Z/4\Z)^n$ is \emph{proper-$4$-AP-free}
+(\code{Proper4APFree4 n A}) if it contains no $4$-term AP with $2d \ne 0$ (equivalently, four
+distinct points). Decomposing each $z \in (\Z/4\Z)^n$ uniquely by its parity vector
+$u = z \bmod 2 \in \F_2^n$ and quotient vector $x = \lfloor z/2 \rfloor \in \F_2^n$ partitions
+$A$ into $2^n$ fibers $A_u \subseteq \F_2^n$ ($|A| = \sum_{u \in \F_2^n} |A_u|$).
+
+\begin{theorem}[All-$n$ Fiber-Difference Characterization \& Universal Ceiling]
+\label{thm:z4-char}
+For every $n \ge 1$ and every $A \subseteq (\Z/4\Z)^n$:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item (\code{z4\_proper4APFree\_iff\_fiber\_disjoint}, strictly \code{[propext, Quot.sound]}):
+    $A$ is proper-$4$-AP-free if and only if for all distinct $u, w \in \F_2^n$,
+    \[
+      (u \oplus w) \;\notin\; (A_u \oplus A_u) \cap (A_w \oplus A_w).
+    \]
+  \item (\code{r4\_z4\_universal\_upper\_bound}): At most one fiber $u_0 \in \F_2^n$ can satisfy
+    $A_{u_0} \oplus A_{u_0} = \F_2^n$ (in particular, at most one fiber exceeds $2^{n-1}$).
+    Consequently,
+    \[
+      |A| \;\le\; 2^{2n-1} + 2^{n-1}.
+    \]
+\end{enumerate}
+\end{theorem}
+
+Our main discovery in \code{M03Effective/Z4TorsionSharpThreshold.lean} is that the universal
+ceiling $2^{2n-1} + 2^{n-1}$ exhibits an exact sharp phase transition between $n=3$ and $n=4$,
+governed by two elementary $\F_2$-linear-algebraic injections:
+
+\begin{lemma}[Half-Density Missing-Difference Hyperplane]
+\label{lem:half-hyp}
+If $S \subseteq \F_2^n$ has $|S| = 2^{n-1}$ and misses at least one difference $d_0 \notin S \oplus S$,
+then every missing difference $d \notin S \oplus S$ acts as a complementation involution
+$S(x \oplus d) = !S(x)$, so $M(S) := \{d : d \notin S \oplus S\} = d_0 \oplus K(S)$ is a single
+coset of the stabilizer subgroup $K(S)$ avoiding $0$. Extending $K(S)$ greedily to an index-$2$
+subgroup avoiding $d_0$ yields $\ell_S \in \F_2^n$ with $\ell_S \cdot d_0 = 1$ and
+$M(S) \subseteq \{d \in \F_2^n : \ell_S \cdot d = 1\}$ (\code{half\_density\_missing\_diff\_hyperplane}).
+\end{lemma}
+
+\begin{theorem}[Sharp Ceiling Threshold ($n \le 3$ vs.\ $n \ge 4$) and Universal Quadratic Cap]
+\label{thm:z4-sharp}
+Let $A \subseteq (\Z/4\Z)^n$ be proper-$4$-AP-free.
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Exact Attainment for $n \in \{1, 2, 3\}$:}
+    By \code{r4\_z4\_1\_exact}, \code{r4\_z4\_2\_exact}, and \code{r4\_z4\_3\_exact},
+    \[
+      r_4(\Z/4\Z) = 3, \qquad r_4((\Z/4\Z)^2) = 10, \qquad r_4((\Z/4\Z)^3) = 36,
+    \]
+    matching $2^{2n-1} + 2^{n-1}$ via explicit full-zero-fiber plus hyperplane-fiber witnesses.
+  \item \textbf{Strict Breakdown for ALL $n \ge 4$:}
+    By \code{r4\_z4\_ceiling\_sharp\_breakdown\_ge4}, for every $n \ge 4$,
+    \[
+      |A| \;<\; 2^{2n-1} + 2^{n-1}.
+    \]
+  \item \textbf{Universal Quadratic Cap on Half-Density Fibers:}
+    For every $n \ge 1$,
+    \[
+      \bigl|\{u \in \F_2^n : |A_u| \ge 2^{n-1}\}\bigr| \;\le\; (n+1)^2 + 1
+    \]
+    (proved as \code{r4\_z4\_half\_density\_fibers\_quadratic\_cap}).
+    In particular, for every $n \ge 8$, $|A| < 2^{2n-1}$ (\code{r4\_z4\_strict\_subhalf\_ge8}),
+    complementing Karam's asymptotic exponential bound~\cite{Karam2026} with an explicit
+    small-dimension sub-half-density threshold starting at $n = 8$.
+  \item \textbf{Half-Density $128$-Point Witness at $n = 4$ \& Supermultiplicativity:}
+    Lifting the $n=3$ tournament map $\ell_3$ by one bit via $\ell_4(u_0, u') = (1, \ell_3(u'))$
+    produces a $128$-point proper-$4$-AP-free subset of $(\Z/4\Z)^4$ (\code{r4\_z4\_4\_ge\_128}),
+    pinning $128 \le r_4((\Z/4\Z)^4) \le 135$. Supermultiplicativity
+    (\code{z4\_supermultiplicative}, \code{r4\_z4\_4k\_ge\_128\_pow}) then yields
+    $r_4((\Z/4\Z)^{4k}) \ge 128^k$ for all $k \ge 0$, strictly improving the $n=3$ base
+    ($128^{1/4} = 2^{7/4} \approx 3.3636 > 36^{1/3} \approx 3.3019$,
+    checked via $128^3 = 2{,}097{,}152 > 1{,}679{,}616 = 36^4$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof sketches of (2) and (3)]
+\emph{Part~(2) (Skew-Tournament Even-Weight Kernel Injection):}
+Attaining $|A| = 2^{2n-1} + 2^{n-1}$ forces a unique full fiber $u_0$ and $2^n - 1$ exact
+half-density fibers. Shifting by $u_0$ and applying Lemma~\ref{lem:half-hyp} supplies
+$\ell_s \in \F_2^n$ for each $s \in \F_2^n \setminus \{0\}$ with $\ell_s \cdot s = 1$
+and $(\ell_s \cdot t)(\ell_t \cdot s) = 0$ for all $s \ne t$.
+Each $\ell_s \ne 0$ satisfies $\ell_s \cdot t = 1$ for exactly $2^{n-1} - 1$ vectors
+$t \notin \{0, s\}$. Double-counting directed edges across the $\binom{2^n - 1}{2} =
+(2^n - 1)(2^{n-1} - 1)$ unordered pairs forces an \emph{exact tournament}:
+$(\ell_s \cdot t) \oplus (\ell_t \cdot s) = 1$ for every $s \ne t$.
+Define $\Phi(c) := (\bigoplus_s c_s s,\; \bigoplus_s c_s \ell_s) \in \F_2^{2n}$ on the
+$(2^n - 2)$-dimensional even-weight subspace $E = \{c : \bigoplus_s c_s = 0\}$.
+If $\Phi(c) = (0,0)$ with $c \in E$, then for every $v \ne 0$,
+\[
+  0 = \ell_v \cdot \Bigl(\bigoplus_s c_s s\Bigr) \oplus v \cdot \Bigl(\bigoplus_s c_s \ell_s\Bigr)
+    = \bigoplus_{s \ne v} c_s = \Bigl(\bigoplus_s c_s\Bigr) \oplus c_v = c_v.
+\]
+Hence $\Phi$ is injective on $E$, so $2^{2^n - 2} \le 2^{2n}$, giving $2^n - 2 \le 2n$ and thus $n \le 3$.
+
+\emph{Part~(3) (Biorthogonal Rank-$1$ Matrix Trace Injection):}
+At most one fiber has $A_u \oplus A_u = \F_2^n$. Every remaining fiber $u \in H^*$ with
+$|A_u| \ge 2^{n-1}$ must have $|A_u| = 2^{n-1}$ and miss some difference, yielding $\ell_u \in \F_2^n$
+by Lemma~\ref{lem:half-hyp}. Setting $p_u := (\ell_u,\; 1 \oplus (\ell_u \cdot u)) \in \F_2^{n+1}$
+and $q_u := (u, 1) \in \F_2^{n+1}$ gives $(p_u \cdot q_v)(p_v \cdot q_u) = \delta_{u,v}$ for all
+$u, v \in H^*$. Thus the rank-$1$ tensor sum $\Psi(c) := \bigoplus_{u \in H^*} c_u (p_u \otimes q_u)
+\in M_{n+1}(\F_2)$ recovers $c_v$ via trace contraction with $q_v \otimes p_v$, proving
+$\Psi$ is injective and $|H^*| \le (n+1)^2$. Adding the at-most-one full-difference fiber gives
+$|\{u : |A_u| \ge 2^{n-1}\}| \le (n+1)^2 + 1$.
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\caption{Exact values, bounds, and threshold behavior for proper $4$-AP-free sets in $(\Z/4\Z)^n$.}
+\label{tab:z4-summary}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}rrcccc@{}}
+\toprule
+$n$ & $4^n$ & Ceiling $2^{2n-1}+2^{n-1}$ & $2^n - 2$ vs.\ $2n$ & Verified $r_4((\Z/4\Z)^n)$ & Fiber Cap $(n+1)^2+1$ \\
+\midrule
+$1$ & $4$        & $3$        & $0 \le 2$ (ok)       & $= 3$ (exact)          & $5$ (trivial) \\
+$2$ & $16$       & $10$       & $2 \le 4$ (ok)       & $= 10$ (exact)         & $10$ (trivial) \\
+$3$ & $64$       & $36$       & $6 = 6$ (critical)   & $= 36$ (exact)         & $17$ (trivial) \\
+$4$ & $256$      & $136$      & $14 > 8$ (fails)     & $\in [128, 135]$       & $26$ (trivial) \\
+$5$ & $1{,}024$  & $528$      & $30 > 10$ (fails)    & $\le 527$              & $37$ (trivial) \\
+$6$ & $4{,}096$  & $2{,}080$  & $62 > 12$ (fails)    & $\le 2{,}079$          & $50 < 64$ (active) \\
+$8$ & $65{,}536$ & $32{,}896$ & $254 > 16$ (fails)   & $< 32{,}768$ ($< 1/2$) & $82 < 128$ (sub-half) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\FloatBarrier
+
+\section{Lean 4 Verification Architecture and Independent Audits}
+\label{sec:verification}
+
+The repository \code{erdos-142-m03-f5-r4-effective} is engineered with a minimal trust base:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Zero-Mathlib Lean~4.36.0:} \code{13} sorry-free proof files totaling \code{12,504} lines
+    and \code{581} theorems/lemmas (\code{527} public), compiled with \code{autoImplicit = false}
+    and \code{warningAsError = true}, with zero \code{sorry}, \code{admit}, \code{native\_decide},
+    \code{unsafe}, \code{partial}, or custom \code{axiom} declarations.
+  \item \textbf{Palomar Comparator Packaging:} \code{Challenge.lean} isolates five headline challenge
+    statements (excluded from default build targets), discharged identically by \code{Solution.lean}
+    with \code{comparator.json} and \code{formalization.yaml}.
+  \item \textbf{Axiom \& Kernel Replay:} \code{VerifyAxioms.lean} audits all \code{42} exported
+    crown declarations strictly within \code{[propext, Classical.choice, Quot.sound]}:
+    \code{isotropic\_linearization\_ceiling} uses zero axioms, while
+    \code{b18\_trap10\_f5\_degeneracy} and \code{z4\_proper4APFree\_iff\_fiber\_disjoint}
+    use strictly \code{[propext, Quot.sound]}.
+    Running \code{lake env leanchecker --fresh} on \code{M03Effective} and \code{Solution}
+    exits \code{0}.
+  \item \textbf{Zero-Float Oracle \& Tamper Rejection:} \code{scripts/verify\_m03.py}
+    self-audits its own Python AST for \code{0} float literals and \code{0} true-division
+    (\code{ast.Div}) nodes, checks all four mathematical pillars independently using exact integers,
+    and executes a live negative tamper test confirming the active Lean~4.36.0 kernel rejects a
+    \code{sorry}-tampered theorem with non-zero exit status.
+\end{itemize}
+
+\begin{table}[htbp]
+\centering
+\caption{Zero-Mathlib Lean~4.36.0 module inventory (\code{13} proof files, \code{12,504} lines, \code{581} theorems; submodules reside under \code{M03Effective/}).}
+\label{tab:modules}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+Module File & Lines & Thms & Primary Formalized Content \\
+\midrule
+\code{ZPhiZeta5.lean}                  & 1,332 & 166 & Exact $\Z[\phi]$, $\Z[\zeta_5]$, C--S, H\"{o}lder-4 \\
+\code{F5Vec.lean}                      & 1,715 & 139 & $\F_5^n$ DFT, Parseval, Witt isotropic subspaces \\
+\code{AdditiveCore.lean}               & 1,882 &  76 & Ruzsa triangle/covering, Petridis, Pl\"{u}nnecke, BSG \\
+\code{GowersU3F5.lean}                 & 1,751 &  43 & $U^2, U^3$, 4-AP gvN, weighted C--S, phase energy \\
+\code{BSGAndRuzsaFreiman.lean}         &   838 &  18 & $5$-line Ruzsa--Freiman in $\F_5^{2n}$, affine map \\
+\code{DarbouxSymplecticTwirl.lean}     & 1,454 &  17 & Darboux split, $5$-line twirl, $U^3(\F_5^n)$ inverse \\
+\code{R4F5Effective.lean}              &   471 &  11 & Witt increment, \code{r4\_F5\_effective\_sublinear} \\
+\code{QuadricDecouplingAndBarriers.lean} & 438 &  11 & Quadric closure, shear, Bilinear Schur norm \\
+\code{KelleyMekaU2rAndB18.lean}        &   339 &  12 & Zero-Fourier positivity, $U^{2,r}$, B18 $\F_5/\F_7$ \\
+\code{Z4TorsionSharpThreshold.lean}    & 2,059 &  75 & $(\Z/4\Z)^n$ threshold, $(n+1)^2+1$ cap, $3\text{--}128$ \\
+Root, \code{Solution}, \code{VerifyAxioms} & 225 & 13 & Aggregator, NonVacuity, Adversarial, Palomar, Axioms \\
+\midrule
+\textbf{Total (13 proof files)}        & \textbf{12,504} & \textbf{581} & \textbf{527 public theorems; 42 audited crowns} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\FloatBarrier
+
+\section*{CRediT Authorship and AI-Assistance Disclosure}
+\noindent\textbf{Alexander Stephen Donahue} (ORCID: \code{0009-0006-8168-9648}): Conceptualization,
+research direction, mathematical architecture, verification governance, audit oversight, and final
+approval. AI coding and proof-engineering assistants were used during Lean~4 proof construction,
+Python oracle authoring, and LaTeX drafting under direct human supervision; every theorem statement
+and proof was independently verified by the Lean~4.36.0 kernel, \code{leanchecker --fresh}, and
+zero-float exact-arithmetic tests. No external peer review is claimed.
+
+{\raggedright
+\begin{thebibliography}{14}
+
+\bibitem{BalogSzemeredi1994}
+A.~Balog and E.~Szemer\'{e}di,
+\emph{A statistical theorem of set addition},
+Combinatorica \textbf{14} (1994), 263--268.
+
+\bibitem{Gowers1998}
+W.~T.~Gowers,
+\emph{A new proof of Szemer\'{e}di's theorem for arithmetic progressions of length four},
+Geom.\ Funct.\ Anal.\ \textbf{8} (1998), 529--551.
+
+\bibitem{Gowers2001}
+W.~T.~Gowers,
+\emph{A new proof of Szemer\'{e}di's theorem},
+Geom.\ Funct.\ Anal.\ \textbf{11} (2001), 465--588.
+
+\bibitem{GreenTao2008}
+B.~Green and T.~Tao,
+\emph{An inverse theorem for the Gowers $U^3(G)$ norm},
+Proc.\ Edinb.\ Math.\ Soc.\ \textbf{51} (2008), 73--153.
+
+\bibitem{GreenTao2009}
+B.~Green and T.~Tao,
+\emph{New bounds for Szemer\'{e}di's theorem, I: Progressions of length $4$ in finite field geometries},
+Proc.\ Lond.\ Math.\ Soc.\ \textbf{98} (2009), 365--392.
+
+\bibitem{GreenTao2012}
+B.~Green and T.~Tao,
+\emph{New bounds for Szemer\'{e}di's theorem, Ia: Progressions of length $4$ in finite field geometries revisited},
+arXiv:1205.1330 (2012).
+
+\bibitem{GreenTao2017}
+B.~Green and T.~Tao,
+\emph{New bounds for Szemer\'{e}di's theorem, III: A polylogarithmic bound for $r_4(N)$},
+Mathematika \textbf{63} (2017), 944--1040.
+
+\bibitem{Karam2026}
+T.~Karam,
+\emph{A rank on order-$4$ tensors and exponentially small density for subsets of $\Z_4^n$ without $4$-term progressions},
+\href{https://arxiv.org/abs/2612.27199}{arXiv:2612.27199} (2026).
+
+\bibitem{KelleyMeka2023}
+Z.~Kelley and R.~Meka,
+\emph{Strong bounds for $3$-progressions},
+Proc.\ 64th IEEE FOCS (2023), 933--973; \href{https://arxiv.org/abs/2302.05537}{arXiv:2302.05537}.
+
+\bibitem{LengMilicevic2026a}
+J.~Leng and L.~Mili\'{c}evi\'{c},
+\emph{Inverse theorem for a Kelley--Meka uniformity norm},
+\href{https://arxiv.org/abs/2612.23392}{arXiv:2612.23392} (2026).
+
+\bibitem{LengMilicevic2026b}
+J.~Leng and L.~Mili\'{c}evi\'{c},
+\emph{Structure of sets with tightly controlled energy},
+\href{https://arxiv.org/abs/2612.23514}{arXiv:2612.23514} (2026).
+
+\bibitem{Petridis2012}
+G.~Petridis,
+\emph{New proofs of Pl\"{u}nnecke-type estimates for product sets in groups},
+Combinatorica \textbf{32} (2012), 721--733.
+
+\bibitem{Ruzsa1999}
+I.~Z.~Ruzsa,
+\emph{An analog of Freiman's theorem in groups},
+Ast\'{e}risque \textbf{258} (1999), 323--326.
+
+\bibitem{Samorodnitsky2007}
+A.~Samorodnitsky,
+\emph{Low-degree tests at large distances},
+Proc.\ 39th ACM STOC (2007), 506--515.
+
+\end{thebibliography}
+}
+
+\end{document}

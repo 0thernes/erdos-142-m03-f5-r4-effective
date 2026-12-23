@@ -1,0 +1,23 @@
+{
+  "title": "Effective Quantitative Sublinear Upper Bound for 4-AP-Free Subsets of F_5^n, Exact Bilinear Schur Norm, All-Group Zero-Fourier Spectral Positivity, and Sharp (Z/4Z)^n Torsion Threshold in Zero-Mathlib Lean 4",
+  "description": "Standalone zero-Mathlib Lean 4.36.0 formalization (13 sorry-free proof files, 12,504 lines, 581 theorems/lemmas, 42 axiom-audited crown declarations strictly within [propext, Classical.choice, Quot.sound], independent leanchecker --fresh exit 0) attacking Target M03, F03, B18, and M18 of the Erdos Problem #142 battlespace. Explicitly separates kernel-checked theorems from open conjectures (Erdos #142, integer r_4(N) past Green-Tao 2017, and quasipolynomial r_4(F_5^n) remain OPEN).",
+  "upload_type": "software",
+  "license": "Apache-2.0",
+  "creators": [
+    {
+      "name": "Donahue, Alexander Stephen",
+      "affiliation": "Independent Researcher, Spokane, WA, USA",
+      "orcid": "0009-0006-8168-9648"
+    }
+  ],
+  "keywords": [
+    "Erdos Problem 142",
+    "4-term arithmetic progressions",
+    "Gowers U3 inverse theorem",
+    "Quadratic Fourier analysis",
+    "Torsion groups",
+    "Lean 4",
+    "Formal verification"
+  ],
+  "version": "1.0.0"
+}
