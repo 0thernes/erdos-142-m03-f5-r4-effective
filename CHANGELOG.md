@@ -2,6 +2,10 @@
 
 ## Unreleased development - 2026-12-26
 
+- Added independently reviewed relative high-rank quadratic affine-plane terminal at density 221/500, exact portable arithmetic and incidence controls; not a sparse increment or new global bound/Lean.
+
+## Unreleased development - 2026-12-26
+
 - Added independently reviewed F5 affine-plane supersaturation and conditional finite-density mixed-triangle deficit floor, with two complete census sources and exact portable replays. No new Lean/global asymptotic claim.
 
 ## Unreleased development - 2026-12-26

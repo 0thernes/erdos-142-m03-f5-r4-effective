@@ -1,0 +1,12 @@
+{
+  "authenticated_source_members": 27,
+  "bracket_nonzero_controls": 900,
+  "exact_gauss_controls": 240,
+  "actual_atom_points": 45,
+  "actual_contained_planes": 2,
+  "star_pairs_checked": 703125,
+  "actual_weighted_covariance_controls": 80,
+  "ambient_incidence_dimensions": 49,
+  "primary_exact_replay": "PASS",
+  "scope": "high-rank relative plane terminal; actual low-rank toy only validates incidence identities, not theorem rank sufficient bound"
+}

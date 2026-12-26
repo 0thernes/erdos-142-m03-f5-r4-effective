@@ -22,3 +22,6 @@ reconstruction/mixed-triangle-stability-development/** -text whitespace=cr-at-eo
 
 # Preserve exact independently reviewed F5 affine-plane proof, census and source bytes.
 reconstruction/f5-plane-supersaturation-development/** -text whitespace=cr-at-eol,-blank-at-eof,-blank-at-eol
+
+# Preserve exact reviewed quadratic-plane terminal manuscript and portable source bytes.
+reconstruction/quadratic-plane-terminal-development/** -text whitespace=cr-at-eol,-blank-at-eof,-blank-at-eol

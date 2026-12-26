@@ -1,0 +1,61 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry}
+\geometry{margin=1in}
+\newtheorem{theorem}{Theorem}
+\title{A high-rank quadratic plane terminal at relative density $221/500$ over $\mathbb F_5$}
+\author{Alexander Stephen Donahue\\ Independent researcher, with AI assistance}
+\date{26 December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+We combine the exact proper-four-progression plane profile over $\mathbb F_5$ with a quadratic two-plane star and a covariance estimate. On an actual high-rank quadratic atom, under an explicit rank and dimension hypothesis, relative density $221/500=0.442$ suffices for a positive quantitative proper 4-AP count. The result supplies a terminal criterion for the M03 strategy; it does not prove a low-density increment, polylogarithmic iteration, integer transfer, or global asymptotic bound. We also give a relative convex supersaturation formula.
+\end{abstract}
+\section{Quadratic coefficient arrays}
+Let $V=\mathbb F_5^n$, $N=5^n$. Let $L_1,\ldots,L_{d_1}$ be affine linear functions with independent leading linears, and $Q_1,\ldots,Q_{d_2}$ quadratic polynomials of degree at most two. For each nonzero vector $a\in\mathbb F_5^{d_2}$ assume the polar bilinear form of $\sum_i a_i Q_i$ has matrix rank at least $R$. Put $d=d_1+d_2$ and $s=2d_1+5d_2$. The quadratic condition is vacuous when $d_2=0$. A value atom $W$ fixes all $d$ polynomial values.
+
+Sample $x$ uniform in $V$ and $\ell\in\{0,1,2\}$ independent ordered direction pairs $(h_{j,1},h_{j,2})$. Record the constant value at $x$ of each polynomial, and all nonconstant coefficients in each expansion $P(x+z_1h_{j,1}+z_2h_{j,2})$. There are $m=d+\ell s$ entries. For any prescribed array, Fourier inversion shows its probability is $5^{-m}(1+\theta)$ with
+\[|\theta|\le(5^m-1)5^{-R/2}.\]
+Here the bound is zero for $d_2=0$. To justify it, consider a nonzero character combination of the coefficient entries and its highest degree $r\in\{1,2\}$ with any nonzero vector. Restrict along the diagonal subspace $x=u, h_{j,a}=\lambda_{j,a}u$. The degree-$r$ homogeneous coefficient for each polynomial is a bracket polynomial in the $\lambda$ variables with distinct monomials (including constant and disjoint leg variables); each original coefficient is multiplied by the nonzero multinomial coefficient $\binom r{r-|\beta|,\beta_1,\beta_2}$. A nonzero vector of coefficients yields at least one nonzero bracket polynomial. Since every variable degree is at most two, there exists a grid choice $\lambda$ where the vector is not zero. On each affine coset of this diagonal subspace, the chosen leading coefficient is unchanged by translation. For $r=1$, independent linears give phase mean zero. For $r=2$, a single differencing gives $|\mathbb E_u e_5(F(u))|^2\le \Pr_h[B_F(h,\cdot)=0]\le5^{-R}$; the difference is affine linear in $u$, so averaging vanishes unless the polar contraction is zero. This uses joint polar matrix rank, not rank of individual quadratics. Average over cosets and use the triangle inequality in Fourier inversion.
+
+Fix $\epsilon=5^{-8}$ and assume $R\ge2(d+2s+8)$. The probability $\tau_\ell$ that $x$ and all (possibly degenerate) plane legs lie in the atom satisfies $\tau_\ell=5^{-(d+\ell s)}(1+\theta_\ell)$ with $|\theta_\ell|<\epsilon$. A polynomial of degree at most two in each variable is constant on the grid iff all nonconstant coefficients vanish. In particular $W$ is nonempty. This is the two-leg coefficient-array method used in the separately reviewed cubic plane-star theorem, here with the sharper elementary quadratic rank bound.
+\section{Relative plane incidence}
+For $x\in W$ put $Z(x)=5^s$ times the probability a random ordered direction pair generates a (possibly degenerate) plane entirely contained in $W$. Conditioning on $x$ and using the independent two legs gives
+\[
+ \mathbb E_W Z=\frac{1+\theta_1}{1+\theta_0}\ge m_0=\frac{1-\epsilon}{1+\epsilon},\quad \mathbb E_W(Z-1)^2\le\frac{4\epsilon}{1-\epsilon},
+\]
+by expanding the square and bounding $\theta_2-2\theta_1+\theta_0$. Thus $\sqrt{\mathrm{Var}_W Z}<1/300$, a strict rational square comparison. Let $z(x)$ be the analogous normalized count of contained dependent direction pairs. The union bound for two independent uniform vectors gives $0\le z(x)\le 6\cdot5^{s-n}$. Assume $n\ge s+6$, put $\Delta=6/5^6$, $Y=Z-z$, and $\mu=m_0-\Delta>0$. Then $\mathbb E_W Y\ge\mu$. Each contained plane has 25 origins and $b=(25-1)(25-5)=480$ ordered linearly independent bases at each origin, so the number of contained planes equals $|W|N^2 5^{-s}\mathbb E_W Y/(25b)$. For $A\subseteq W$ with relative density $\alpha$, the mean occupancy fraction $\rho$ over contained planes equals $\mathbb E_W 1_A Y/\mathbb E_W Y$. Cauchy--Schwarz for $Z$ and the range of $z$ give
+\[
+ |\operatorname{Cov}_W(1_A,Y)| \le \tfrac1{300}\sqrt{\alpha(1-\alpha)}+\Delta\alpha(1-\alpha)=:e(\alpha).
+\]
+Indeed covariance of $z$ with the indicator is $\alpha(1-\alpha)$ times the difference of its conditional means. At the endpoints the covariance is zero. Hence $\rho\ge\max\{0,\alpha-e(\alpha)/\mu\}=:\rho_0$. Also, for $\kappa=11/25$ and $\alpha\ge\kappa$,
+\[
+ \mathbb E_W[(1_A-\kappa)Y]\ge(\alpha-\kappa)\mu-e(\alpha).
+\]
+\section{Exact plane profile and quantitative terminal}
+Let $m_j$ be the exact minimum number of distinct 4-sets on lines in a $j$-point subset of $\mathbb F_5^2$, shown in the independently reviewed plane census \cite{plane}. Its piecewise-linear interpolation $\phi$ is increasing and convex, zero through $11$, with $\phi(z)\ge(z-11)_+$. Each distinct 4-set has exactly four ordered AP representations. Jensen implies that the total ordered proper AP count across all contained planes is at least four times the number of planes times $\phi(25\rho)$. A proper ordered AP uniquely spans its affine line; it occurs in at most $(5^{n-1}-1)/4<N/20$ ambient planes, by quotienting that line direction. Dividing by this upper multiplicity avoids assuming any uniform line distribution inside the atom. With $\tau_0>5^{-d}(1-\epsilon)$, we get
+\[
+ \Lambda_4^*(A):=\mathbb E_{x,h}1_{h\ne0}\prod_{j=0}^3 1_A(x+jh)
+ \ \ge\ \frac{(1-\epsilon)\mu}{150}\,5^{-(d+s)}\phi(25\rho_0).
+\]
+This includes all relative densities and is useful where the right side is positive.
+\begin{theorem}[Explicit terminal]
+Under the stated joint rank and dimension assumptions, if $A\subseteq W$ has relative density $\alpha\ge221/500$, then
+\[
+ \Lambda_4^*(A)>\frac{17624727886766}{447035980224609375}\,5^{-(d+s)}>0.
+\]
+\end{theorem}
+\begin{proof}
+Since $\alpha(1-\alpha)\le1/4$, the margin satisfies
+\[
+\mathbb E_W[(1_A-11/25)Y]\ge
+(221/500-11/25)\mu-1/600-\Delta/4
+=\frac{2165732107}{9155296875000}=:\gamma>0.
+\]
+The summed occupancy excess over all contained planes equals $|W|N^2 5^{-s}\mathbb E_W[(1_A-11/25)Y]/b$. As each plane has at least $4(|A\cap F|-11)$ ordered APs (negative right side is harmless), the sum of APs over planes is at least $4|W|N^2 5^{-s}\gamma/b$. Divide by the same upper multiplicity $N/20$ and $N^2$; the result is strictly greater than $(1-\epsilon)\gamma 5^{-(d+s)}/6$, the stated exact constant. All comparisons are rational, including the variance bound.
+\end{proof}
+
+This terminal operates arbitrarily close to $11/25$ if the rank reserve and dimension slack are sufficiently increased, but does not by itself force that density from an arbitrary sparse progression-free set. No claim concerning the optimal local rank budget or novelty priority is made. The formula is relative to a high-rank atom; it is not a general asymptotic solution. The two-leg Fourier argument is a quadratic specialization of the separately verified M04 plane-star mechanism, and the explicit plane capacity comes from the earlier M03 packet. Neither is a claim of fresh Lean compilation.
+\begin{thebibliography}{9}\raggedright
+\bibitem{plane} A. S. Donahue, Exact plane supersaturation and a quantitative mixed-triangle obstruction for four-progressions over $\mathbb F_5$, 26 December 2026, primary \texttt{0662857935a686438151da8a1463831488a4f275fbc291ce4d14cb0c5f7cb41d}, independent \texttt{28b0f87ba48e11f6fb98bb3038326710d58b8d5f9c531b7c419d51178bf076b1}.
+\bibitem{m04} A. S. Donahue, Cubic plane-star counting and lower density terminal gates for five-progressions over $\mathbb F_7$, primary \texttt{b1fb77a4caa91ba85c948e13cdba3b1c7ee022477b000552a6ac7f1d959fd454}, independent \texttt{17635dc9e637494cccc87cd7b59165b56a615959201ea215d9942b9b738976ef}.
+\end{thebibliography}
+\end{document}
