@@ -1,0 +1,89 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry,hyperref,booktabs}
+\geometry{margin=1in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\title{Exact plane supersaturation and a quantitative mixed-triangle obstruction for four-progressions over $\mathbb F_5$}
+\author{Alexander Stephen Donahue\\ Independent researcher, with AI assistance}
+\date{26 December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+Every four-element subset of an affine line over $\mathbb F_5$ is a proper four-progression, with exactly four ordered representations. We give a self-contained incidence proof that $r_4(\mathbb F_5^2)=11$, an exact finite census of minimum four-subset counts at each of the 26 possible plane occupancies, and a convex all-dimension supersaturation consequence. Combining this with the preceding mixed-triangle repair theorem yields an explicit positive triangle-deficit floor at pair density $1/5$ for abstract diagonally excluding kernels. These are finite and restricted-density results, not an asymptotic advancement of the quadratic mixing problem, and no novelty priority is claimed.
+\end{abstract}
+\section{Exact progression-free plane extremal}
+Each affine line has five points. For each omitted point $y$ in a fixed four-set, each of the four nonzero directions along that line gives one $(x,h)$ with $x+4h=y$, and conversely. Thus there are exactly four ordered proper four-progressions for every four-subset of a line. A point set is proper-four-progression-free exactly when its intersection with every affine line has size at most three.
+\begin{theorem}\label{thm:plane} $r_4(\mathbb F_5^2)=11$. \end{theorem}
+\begin{proof}
+A witness of size eleven, writing point $(x,y)$ as $5x+y$, is
+\[
+\{0,1,2,5,6,7,10,11,13,17,18\}.
+\]
+The maximum occupancy of its 30 affine lines is three (the accompanying exact witness checker tests all lines).
+
+Suppose $A$ of size 12 met all lines in at most three points. Every point in $A$ sees its 11 other points on six lines through it, at most two on each line. Therefore exactly five of those lines have two other points and one has one other point. No nonempty line has occupancy one, and every point belongs to exactly one line of occupancy two. There are exactly six lines of occupancy two. In a parallel class, the five lines cover $A$. If $a,b$ count lines of occupancy two and three, respectively, then $2a+3b=12$ and $a+b\le5$. The only possibilities are $(a,b)=(0,4)$ and $(3,2)$. Consequently exactly two directions have three lines of occupancy two and two of occupancy three. Use invertible affine coordinates making these the two axis directions.
+
+The three 2-rows and three 2-columns cannot intersect in an $A$-point, because it would belong to two 2-lines. Each 2-row therefore contains the two positions in the two 3-columns, and each 2-column contains both positions in the two 3-rows. These twelve positions exhaust $A$. In other words, for two-element subsets $R,C\subset\mathbb F_5$ of the 3-row and 3-column labels, $A$ consists precisely of the pairs $(x,y)$ for which exactly one of $x\in R$ and $y\in C$ holds. For any nonzero slope $m$, along the line $y=mx+b$ the occupancy is $4-2j_b$, where $j_b=|\{x\in R:mx+b\in C\}|$. Summing over $b$ gives $\sum_b j_b=|R||C|=4$. Some $j_b=0$, so that line has four points, a contradiction. Any larger progression-free set would contain a forbidden 12-subset. \end{proof}
+\section{Exact minimum plane count at every occupancy}
+Let $M(S)=\sum_{L}\binom{|S\cap L|}{4}$, the number of distinct proper four-sets in $S\subset\mathbb F_5^2$. Define $m_s=\min_{|S|=s}M(S)$. We evaluated all $2^{25}$ subsets in reflected Gray order, maintaining the 30 line occupancies and their sum $M$. Every successive subset toggles one point, so exactly six occupancies change; replacing their old contributions by new ones computes $M$ exactly. The initial empty set has zero cost. The update is integral for every step; $\binom{k}{4}$ is 0,1,5 for $k\le3,k=4,k=5$, respectively. A 26-bin census counts every subset once, with $\binom{25}{s}$ in bin $s$. The minimum, multiplicity, and one witness mask per bin are emitted by the supplied self-contained Rust program. A separate checker regenerates all lines and all 600 ordered proper progressions to validate witnesses, cardinalities and convexity. This finite exhaustive proof does not rely on a solver or numerical tolerances.
+\begin{center}
+\begin{tabular}{rrrr|rrrr}\toprule
+$s$ & $m_s$ & ordered & multiplicity & $s$ & $m_s$ & ordered & multiplicity\\\midrule
+0&0&0&1&13&3&12&8000\\
+1&0&0&25&14&6&24&21000\\
+2&0&0&300&15&9&36&6000\\
+3&0&0&2300&16&12&48&375\\
+4&0&0&12500&17&20&80&3000\\
+5&0&0&50100&18&28&112&4500\\
+6&0&0&148000&19&36&144&600\\
+7&0&0&310000&20&45&180&30\\
+8&0&0&421500&21&65&260&150\\
+9&0&0&315500&22&85&340&300\\
+10&0&0&96600&23&105&420&300\\
+11&0&0&9000&24&126&504&25\\
+12&1&4&6000&25&150&600&1\\\bottomrule
+\end{tabular}
+\end{center}
+The piecewise-linear interpolant $\phi:[0,25]\to\mathbb R$ of $m_s$ is convex: its successive slopes are eleven zeros followed by
+\[
+1,2,3,3,3,8,8,8,9,20,20,20,21,24.
+\]
+In particular $\phi(z)\ge (z-11)_+$ and the full envelope is strictly stronger at higher occupancy. Here the counts are exact finite extrema; not an assertion that the complete census is historically new.
+\section{All-dimension proper-progression transfer}
+\begin{theorem}[Plane supersaturation]\label{thm:super}
+For $A\subset V=\mathbb F_5^n$, $n\ge2$, let $\alpha=|A|/5^n$. With normalized ambient averages and $h=0$ excluded by indicator, define
+\[\Lambda_4^*(A)=\mathbb E_{x,h}1_{h\ne0}\prod_{j=0}^3 1_A(x+jh).\]
+Then
+\[
+ \Lambda_4^*(A)\ge\frac{1-5^{-n}}{150}\phi(25\alpha).
+\]
+In particular positivity is guaranteed for every $\alpha>11/25$, for all $n\ge2$.
+\end{theorem}
+\begin{proof}
+Choose a uniformly random affine embedding of $\mathbb F_5^2$ into $V$ (equivalently, independent uniform offset and uniform injective linear map). Its preimage $S$ of $A$ satisfies $\mathbb E|S|=25\alpha$. Every ordered proper plane progression has uniformly distributed ordered starting point and nonzero ambient direction: the affine group acts transitively on such pairs. Therefore
+\[
+ \mathbb E(4M(S))=600\frac{\Lambda_4^*(A)}{1-5^{-n}}.
+\]
+Using the exact plane minima and convex Jensen, $\mathbb E M(S)\ge\mathbb E\phi(|S|)\ge\phi(25\alpha)$. Rearrangement gives the bound. The plane expectation uses the ambient normalized $h$ convention, not an unverified density approximation. For $n=2$ it recovers each exact tabulated minimum. \end{proof}
+\section{A finite-density coupling obstruction: sandwich with mixed stability}
+Use the preceding independently reviewed Mixed Triangle Repair theorem \cite{repair}: for a finite symmetric binary pair kernel $K$ with $p=\mathbb E K>0$ and deficit $\delta=1-t_\triangle/p^{3/2}$, there is an actual set $A$ satisfying $|\alpha^2-p|\le28\delta p$ and $|D(K)-\Lambda_4^*(A)|\le56\delta p$. Here $D(K)$ is the proper diagonal two-edge mean and $t_\triangle=\mathbb E K(x,y)K(y,z)K(z,x)$, all loops handled in the same ambient averages. If $D(K)=0$, then for $0\le\delta<1/28$ Theorem~\ref{thm:super} yields
+\begin{equation}\label{eq:sandwich}
+ 56\delta p\ge\frac{1-5^{-n}}{150}\phi\bigl(25\sqrt{(1-28\delta)p}\bigr).
+\end{equation}
+For a simple explicit consequence, let $c=(1-5^{-n})/150$ and suppose $25\sqrt p>11$. Convexity, monotonicity and $\sqrt{1-28\delta}\ge1-28\delta$ give the positive numerical lower floor
+\[
+ \delta\ge \frac{c(25\sqrt p-11)}{56p+700c\sqrt p}\quad(\delta<1/28).
+\]
+For the larger-deficit regime one may instead take the trivial $1/28$; the stated positive rational example below lies well under that value.
+\begin{corollary} Every reversal-compatible binary pair kernel over $\mathbb F_5^n$, $n\ge2$, with exact pair density $p=1/5$ and $D(K)=0$ satisfies $\delta\ge1/11788$. \end{corollary}
+\begin{proof}
+If $\delta\ge1/28$, the conclusion is immediate. Otherwise, use $c\ge4/625$, $\sqrt p>447/1000$, and $\phi(z)\ge(z-11)_+$. Equation~\eqref{eq:sandwich} implies
+\[
+ 56\delta/5\ge(4/625)\bigl(25(447/1000)(1-28\delta)-11\bigr).
+\]
+The right side is a permitted lower bound even if its parenthesis is negative. Rearranging rationally gives exactly $1/11788$, independently verified by the accompanying checker. \end{proof}
+
+This excludes near-maximal closed mixed triangles for a particular abstract AP-excluding pair density regime; it is not a universal lower bound on triangle deficit at low densities and does not prove the required relative high-rank quadratic mixing theorem. At pair density below $(11/25)^2$, this plane method alone need not give a positive floor. An exact extremal value in dimension two and a density threshold valid in higher dimensions are distinct from decay of $r_4(\mathbb F_5^n)/5^n$ as $n\to\infty$. Generalizing this argument to larger blocks requires stronger, independently verified finite minima or analytic techniques. No integer-interval or global bound is claimed.
+\begin{thebibliography}{9}\raggedright
+\bibitem{repair} A. S. Donahue, Quantitative repair of pair-fiber integrability from mixed triangle saturation, manuscript, 26 December 2026. Primary manifest \texttt{70c8787b5aa3932c2ab443ba2e208df2b53645401582ce574ebdbc85acd1ca96}; independent review \texttt{bf2f9f91ff4161a7afc323a2a74c9ea8b39f21a8e54f41be36b3f263ab73fac3}. Scope-limited proof.
+\end{thebibliography}
+\end{document}

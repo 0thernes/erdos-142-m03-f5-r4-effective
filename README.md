@@ -139,3 +139,7 @@ The [independently reviewed proof and replay](reconstruction/diagonal-kelley-int
 ## Mixed-triangle saturation and pair-fiber stability (analytic)
 
 The [independently reviewed stability theorem](reconstruction/mixed-triangle-stability-development/README.md) gives a sufficient quantitative repair of a symmetric binary pair kernel to a single clique from near-maximal closed mixed triangle density (edit <=28 delta p, proper four-progression diagonal transfer <=56 delta p). Near-maximal mixed wedge with small failed-transitivity incidence suffices; wedge alone does not. No derivation of that premise from quadratic spread, progression exclusion or an inverse theorem is given, and no AP-free guarantee at positive deficit, global bound, Lean theorem or release is claimed.
+
+## F5 affine-plane supersaturation (analytic and exact finite census)
+
+The [independently reviewed plane proof and replay](reconstruction/f5-plane-supersaturation-development/README.md) certify r4(F5²)=11, an explicit 11-point witness, and all 26 occupancy minima and optimizer counts by two complete 2^25 census algorithms. A convex interpolation φ transfers via uniformly random affine 2-planes to the proper ambient density lower bound (1−5^−n)φ(25α)/150, n≥2. Combined with the separate mixed-triangle stability theorem, the exact p=1/5 and zero proper diagonal kernel premise yields δ>=1/11788. These are finite-density results, not arbitrary low-density, relative high-rank or asymptotic M03 bounds. No new Lean, integer transfer, release or priority claim.

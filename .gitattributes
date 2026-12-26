@@ -19,3 +19,6 @@ reconstruction/diagonal-kelley-integrability-barrier-development/** -text whites
 
 # Preserve exact independently reviewed mixed-triangle stability source and manifests.
 reconstruction/mixed-triangle-stability-development/** -text whitespace=cr-at-eol,-blank-at-eof,-blank-at-eol
+
+# Preserve exact independently reviewed F5 affine-plane proof, census and source bytes.
+reconstruction/f5-plane-supersaturation-development/** -text whitespace=cr-at-eol,-blank-at-eof,-blank-at-eol

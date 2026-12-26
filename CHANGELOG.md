@@ -2,6 +2,10 @@
 
 ## Unreleased development - 2026-12-26
 
+- Added independently reviewed F5 affine-plane supersaturation and conditional finite-density mixed-triangle deficit floor, with two complete census sources and exact portable replays. No new Lean/global asymptotic claim.
+
+## Unreleased development - 2026-12-26
+
 - Added independently reviewed mixed-triangle saturation and pair-fiber stability criterion, with exact portable tests. No inference of premise from spread, no new Lean or global bound.
 
 ## Unreleased development - 2026-12-26
