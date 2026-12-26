@@ -13,3 +13,6 @@ reconstruction/constant-spread-adaptive-mixing-development/** -text whitespace=c
 reconstruction/affine-spread-u2-tail-development/** -text whitespace=cr-at-eol
 reconstruction/pfr-polynomial-inverse-budget-development/** -text whitespace=cr-at-eol
 reconstruction/affine-u2-telescope-refinement-development/** -text whitespace=cr-at-eol
+
+# Preserve exact independently reviewed diagonal Kelley--Meka packet bytes.
+reconstruction/diagonal-kelley-integrability-barrier-development/** -text whitespace=cr-at-eol,-blank-at-eof,-blank-at-eol

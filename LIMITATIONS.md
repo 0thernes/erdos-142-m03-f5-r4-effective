@@ -21,3 +21,7 @@
 - [Separate telescope refinement](reconstruction/affine-u2-telescope-refinement-development/README.md): 42/111 sufficient constants, same inverse exponent and all other hypotheses; not substituted into the previous PFR proof.
 
 All are independently mathematically reviewed with portable finite controls. No new Lean theorem, polylogarithmic density iteration, integer transfer, asymptotic r4 improvement, or global Erdős #142 closure. Frozen v1.0.0 release unchanged.
+
+## Diagonal Kelley–Meka pair-fiber integrability barrier (analytic)
+
+The [independently reviewed proof and replay](reconstruction/diagonal-kelley-integrability-barrier-development/README.md) isolate a synthetic pair-family obstruction: even perfect diagonal exclusion, reversal, all bounded-complexity affine/quadratic cell spread and arbitrarily small ordinary higher moments at any predetermined finite budget do not encode actual pair intersections. A mixed-direction cubic density identity proves the family cannot integrate into a single set. This refutes the stated fiberwise inference only, not actual M03 mixing; no 4AP-free construction, polylogarithmic density iteration, new asymptotic bound, Lean theorem or release.

@@ -51,6 +51,10 @@ jobs:
           python3 -B reconstruction/pfr-polynomial-inverse-budget-development/verify.py
           python3 -B reconstruction/affine-u2-telescope-refinement-development/verify.py
 
+      - name: Verify diagonal Kelley-Meka pair-fiber integrability barrier
+        run: |
+          python3 -B reconstruction/diagonal-kelley-integrability-barrier-development/verify.py
+
       - name: Verify SHA-256 checksums manifest
         run: |
           sha256sum --strict -c CHECKSUMS.sha256

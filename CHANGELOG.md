@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased development - 2026-12-26
+
+- Added independently reviewed diagonal Kelley--Meka synthetic pair-family integrability obstruction. No new Lean, actual M03 mixing counterexample, global bound or release.
+
 ## Additional analytic development - 2026-12-26
 
 - Added independently reviewed affine Fourier-tail, PFR polynomial inverse budget and separate 42/111 constants. No new formal theorem or release.
