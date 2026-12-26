@@ -109,3 +109,9 @@ Verbatim output of `lake env lean -DwarningAsError=true VerifyAxioms.lean` ([aud
 'M03Effective.nonvacuity_f5_4ap_free' depends on axioms: [propext, Classical.choice, Quot.sound]
 'M03Effective.adversarial_z4_dim4_cannot_hit_136' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
+
+## Rank-adaptive residual development (analytic; no new Lean)
+
+The [combined independently reviewed proof packet](reconstruction/rank-adaptive-residual-development/README.md) gives an exact hidden-cubic counterexample to fixed-high-rank-only quadratic-spread residual control, and a support-sensitive finite-field repair under strengthened rank-adaptive probes and a very small explicit spread tolerance. This is not a constant-ten-percent spread theorem, a quasipolynomial density iteration, or an integer transfer. OP-13 and S4 remain open. Existing formal results and archived release remain unchanged.
+
+The new development packet uses Python 3.10+ (the original v1.0.0 oracle remains Python 3.9+). Optional exact source-object verification needs the pinned historical commit; CI runs the offline portable replay so shallow checkouts do not require extra history.

@@ -2,3 +2,6 @@
 *.pdf binary
 *.gz binary
 *.png binary
+
+# Immutable rank-adaptive development packet (preserve original byte manifest).
+reconstruction/rank-adaptive-residual-development/** -text whitespace=cr-at-eol
