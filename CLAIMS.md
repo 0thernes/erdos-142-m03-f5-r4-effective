@@ -22,3 +22,11 @@ Status: Research preprint — **not peer reviewed**; AI-assisted under human dir
 ## C7 development: rank-adaptive residual and counterexample
 
 [Analytic proof, exact portable controls and independent review](reconstruction/rank-adaptive-residual-development/CLAIMS.md). Fixed-rank-only residual inference fails; the repaired support-sensitive criterion is sufficient under explicitly strengthened probe and small spread hypotheses using pinned existing inverse/Witt statements. No new Lean theorem or fresh replay, no new asymptotic bound, no global M03 or Erdős #142 closure.
+
+## C8 development: constant all-rank spread versus direct residual
+
+[Independent analytic proof and exact controls](reconstruction/constant-spread-direct-residual-development/CLAIMS.md). The direct/fixed-factor residual implication is false even with all-rank constant spread, including relative to a high-rank atom; the intended half count is simultaneously true. Adaptive refinement is not refuted. No global asymptotic or new Lean claim.
+
+## C9 development: adaptive constant-spread finite-field count
+
+[Independent analytic proof and exact controls](reconstruction/constant-spread-adaptive-mixing-development/CLAIMS.md). Actual half-count from one-sided 10% spread with huge explicit adaptive probe budget; relative factor 90757/180000 > 1/2. Existing inverse/Witt dependency only. No polylogarithmic complexity, integer transfer, global bound, OP-13/S4 closure, or new Lean claim.

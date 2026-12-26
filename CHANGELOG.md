@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased development — 2026-12-26
+
+- Added separate all-rank constant-spread direct-residual obstruction and adaptive finite-field half-count at 10% spread with large explicit probe budget. Independently mathematically reviewed; exact portable controls. No change to frozen Lean proofs, release, or global asymptotic status.
+
 ## [1.0.0] - 2026-12-23
 
 ### Added

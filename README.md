@@ -115,3 +115,11 @@ Verbatim output of `lake env lean -DwarningAsError=true VerifyAxioms.lean` ([aud
 The [combined independently reviewed proof packet](reconstruction/rank-adaptive-residual-development/README.md) gives an exact hidden-cubic counterexample to fixed-high-rank-only quadratic-spread residual control, and a support-sensitive finite-field repair under strengthened rank-adaptive probes and a very small explicit spread tolerance. This is not a constant-ten-percent spread theorem, a quasipolynomial density iteration, or an integer transfer. OP-13 and S4 remain open. Existing formal results and archived release remain unchanged.
 
 The new development packet uses Python 3.10+ (the original v1.0.0 oracle remains Python 3.9+). Optional exact source-object verification needs the pinned historical commit; CI runs the offline portable replay so shallow checkouts do not require extra history.
+
+## Constant-spread direct obstruction and adaptive finite-field mixing (analytic; no new Lean)
+
+Two separately independently reviewed developments refine the preceding small-tolerance criterion:
+- [Constant all-rank spread versus direct residual](reconstruction/constant-spread-direct-residual-development/README.md) proves an all-rank constant-spread counterexample to a direct/fixed-factor U³ residual implication. The actual half-relative count simultaneously holds, and an adaptive factor may record the modulation.
+- [Constant-spread adaptive mixing](reconstruction/constant-spread-adaptive-mixing-development/README.md) proves an actual relative half-count at one-sided 10% spread over F5 with an explicit very large quadratic/affine probe budget, using the pinned existing inverse theorem. The nonempty high-rank baseline factor is 90757/180000 > 1/2. This does not yield useful polylogarithmic complexity, a new asymptotic r4 bound, integer transfer, or OP-13/S4 closure.
+
+These are additive analytic developments, not a new release or a change to the frozen formalization. Portable exact checks and optional public dependency-byte validation are in the packets; no new Lean declarations or kernel receipt are claimed.

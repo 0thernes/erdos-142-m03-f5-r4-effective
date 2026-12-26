@@ -5,3 +5,7 @@
 
 # Immutable rank-adaptive development packet (preserve original byte manifest).
 reconstruction/rank-adaptive-residual-development/** -text whitespace=cr-at-eol
+
+# Immutable constant-spread development packets (preserve exact manifest bytes).
+reconstruction/constant-spread-direct-residual-development/** -text whitespace=cr-at-eol
+reconstruction/constant-spread-adaptive-mixing-development/** -text whitespace=cr-at-eol
