@@ -9,3 +9,7 @@ reconstruction/rank-adaptive-residual-development/** -text whitespace=cr-at-eol
 # Immutable constant-spread development packets (preserve exact manifest bytes).
 reconstruction/constant-spread-direct-residual-development/** -text whitespace=cr-at-eol
 reconstruction/constant-spread-adaptive-mixing-development/** -text whitespace=cr-at-eol
+
+reconstruction/affine-spread-u2-tail-development/** -text whitespace=cr-at-eol
+reconstruction/pfr-polynomial-inverse-budget-development/** -text whitespace=cr-at-eol
+reconstruction/affine-u2-telescope-refinement-development/** -text whitespace=cr-at-eol

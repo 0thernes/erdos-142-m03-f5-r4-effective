@@ -123,3 +123,11 @@ Two separately independently reviewed developments refine the preceding small-to
 - [Constant-spread adaptive mixing](reconstruction/constant-spread-adaptive-mixing-development/README.md) proves an actual relative half-count at one-sided 10% spread over F5 with an explicit very large quadratic/affine probe budget, using the pinned existing inverse theorem. The nonempty high-rank baseline factor is 90757/180000 > 1/2. This does not yield useful polylogarithmic complexity, a new asymptotic r4 bound, integer transfer, or OP-13/S4 closure.
 
 These are additive analytic developments, not a new release or a change to the frozen formalization. Portable exact checks and optional public dependency-byte validation are in the packets; no new Lean declarations or kernel receipt are claimed.
+
+## Affine Fourier-tail and polynomial inverse development (analytic; no new Lean)
+
+- [Affine-spread Fourier-tail gate](reconstruction/affine-spread-u2-tail-development/README.md): with additional top-s affine probes and rank hypotheses, sufficient inverse argument changes from inverse-density exponent 24 to 20 (44/144 tolerances).
+- [Polynomial inverse budget](reconstruction/pfr-polynomial-inverse-budget-development/README.md): adapts the existing source graph/BSG/twirl chain using bounded-torsion PFR (Gowers--Green--Manners--Tao, arXiv:2404.02244v2). Squared loss 2^(30+870c) M^(21+600c), c existential; sufficient polynomial inverse-density complexity at fixed baseline depth, exponential baseline-depth dependence.
+- [Separate telescope refinement](reconstruction/affine-u2-telescope-refinement-development/README.md): 42/111 sufficient constants, same inverse exponent and all other hypotheses; not substituted into the previous PFR proof.
+
+All are independently mathematically reviewed with portable finite controls. No new Lean theorem, polylogarithmic density iteration, integer transfer, asymptotic r4 improvement, or global Erdős #142 closure. Frozen v1.0.0 release unchanged.

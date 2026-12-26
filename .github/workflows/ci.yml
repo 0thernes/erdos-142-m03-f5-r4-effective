@@ -45,6 +45,12 @@ jobs:
           python3 -B reconstruction/constant-spread-direct-residual-development/verify.py
           python3 -B reconstruction/constant-spread-adaptive-mixing-development/verify.py
 
+      - name: Verify affine Fourier-tail, PFR budget and separate telescope refinement
+        run: |
+          python3 -B reconstruction/affine-spread-u2-tail-development/verify.py
+          python3 -B reconstruction/pfr-polynomial-inverse-budget-development/verify.py
+          python3 -B reconstruction/affine-u2-telescope-refinement-development/verify.py
+
       - name: Verify SHA-256 checksums manifest
         run: |
           sha256sum --strict -c CHECKSUMS.sha256

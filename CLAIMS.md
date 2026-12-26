@@ -30,3 +30,11 @@ Status: Research preprint — **not peer reviewed**; AI-assisted under human dir
 ## C9 development: adaptive constant-spread finite-field count
 
 [Independent analytic proof and exact controls](reconstruction/constant-spread-adaptive-mixing-development/CLAIMS.md). Actual half-count from one-sided 10% spread with huge explicit adaptive probe budget; relative factor 90757/180000 > 1/2. Existing inverse/Witt dependency only. No polylogarithmic complexity, integer transfer, global bound, OP-13/S4 closure, or new Lean claim.
+
+## Affine Fourier-tail and polynomial inverse development (analytic; no new Lean)
+
+- [Affine-spread Fourier-tail gate](reconstruction/affine-spread-u2-tail-development/README.md): with additional top-s affine probes and rank hypotheses, sufficient inverse argument changes from inverse-density exponent 24 to 20 (44/144 tolerances).
+- [Polynomial inverse budget](reconstruction/pfr-polynomial-inverse-budget-development/README.md): adapts the existing source graph/BSG/twirl chain using bounded-torsion PFR (Gowers--Green--Manners--Tao, arXiv:2404.02244v2). Squared loss 2^(30+870c) M^(21+600c), c existential; sufficient polynomial inverse-density complexity at fixed baseline depth, exponential baseline-depth dependence.
+- [Separate telescope refinement](reconstruction/affine-u2-telescope-refinement-development/README.md): 42/111 sufficient constants, same inverse exponent and all other hypotheses; not substituted into the previous PFR proof.
+
+All are independently mathematically reviewed with portable finite controls. No new Lean theorem, polylogarithmic density iteration, integer transfer, asymptotic r4 improvement, or global Erdős #142 closure. Frozen v1.0.0 release unchanged.

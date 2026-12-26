@@ -1,5 +1,9 @@
 # Changelog
 
+## Additional analytic development - 2026-12-26
+
+- Added independently reviewed affine Fourier-tail, PFR polynomial inverse budget and separate 42/111 constants. No new formal theorem or release.
+
 ## Unreleased development — 2026-12-26
 
 - Added separate all-rank constant-spread direct-residual obstruction and adaptive finite-field half-count at 10% spread with large explicit probe budget. Independently mathematically reviewed; exact portable controls. No change to frozen Lean proofs, release, or global asymptotic status.
