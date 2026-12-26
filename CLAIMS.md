@@ -42,3 +42,7 @@ All are independently mathematically reviewed with portable finite controls. No 
 ## Diagonal Kelley–Meka pair-fiber integrability barrier (analytic)
 
 The [independently reviewed proof and replay](reconstruction/diagonal-kelley-integrability-barrier-development/README.md) isolate a synthetic pair-family obstruction: even perfect diagonal exclusion, reversal, all bounded-complexity affine/quadratic cell spread and arbitrarily small ordinary higher moments at any predetermined finite budget do not encode actual pair intersections. A mixed-direction cubic density identity proves the family cannot integrate into a single set. This refutes the stated fiberwise inference only, not actual M03 mixing; no 4AP-free construction, polylogarithmic density iteration, new asymptotic bound, Lean theorem or release.
+
+## Mixed-triangle saturation and pair-fiber stability (analytic)
+
+The [independently reviewed stability theorem](reconstruction/mixed-triangle-stability-development/README.md) gives a sufficient quantitative repair of a symmetric binary pair kernel to a single clique from near-maximal closed mixed triangle density (edit <=28 delta p, proper four-progression diagonal transfer <=56 delta p). Near-maximal mixed wedge with small failed-transitivity incidence suffices; wedge alone does not. No derivation of that premise from quadratic spread, progression exclusion or an inverse theorem is given, and no AP-free guarantee at positive deficit, global bound, Lean theorem or release is claimed.

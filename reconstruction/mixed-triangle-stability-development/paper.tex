@@ -1,0 +1,92 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry,hyperref}
+\geometry{margin=1in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\title{Quantitative repair of pair-fiber integrability from mixed triangle saturation}
+\author{Alexander Stephen Donahue\\ Independent researcher, with AI assistance}
+\date{26 December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+An abstract reversal-compatible pair family may satisfy diagonal progression exclusion and individual quadratic spread without being the pair intersections of a set. We give a complementary, sufficient criterion for approximate repair: near-maximal mixed triangle density forces a symmetric binary pair kernel to be close to the pair kernel of one set, with an explicit relative error linear in triangle deficit. The proper four-progression diagonal observable transfers with twice the edit error. No inference of triangle saturation from spread, progression absence, or an inverse theorem is made. The proof is finite-dimensional, elementary spectral stability; no novelty priority is asserted.
+\end{abstract}
+\section{Finite binary kernels and the repair criterion}
+Let $X$ be a finite nonempty set with uniform probability measure. Let $K:X^2\to\{0,1\}$ be symmetric; diagonal entries may be arbitrary. Put
+\[
+ p=\mathbb E_{x,y} K(x,y),\qquad t=\mathbb E_{x,y,z}K(x,y)K(y,z)K(z,x).
+\]
+The upper bound $t\le p^{3/2}$ is the familiar maximum-triangle-density inequality (the spectral argument is also discussed in \cite{zhao}). The following explicit stability argument uses only finite real symmetric linear algebra, and is included to fix all constants and scope of the proposed additive-combinatorial interface.
+\begin{theorem}[Mixed triangle repair]\label{thm:repair}
+Suppose $p>0$ and $t\ge(1-\delta)p^{3/2}$, where $0\le\delta\le1$. There exists $A\subseteq X$ with
+\begin{equation}\label{eq:edit}
+ \mathbb E_{x,y}|K(x,y)-1_A(x)1_A(y)|\le 28\delta p.
+\end{equation}
+If $\delta<1/28$, $A$ may be chosen nonempty. In particular, for $\alpha=|A|/|X|$, $|\alpha^2-p|\le28\delta p$. At $\delta=0$, equality of triangle density implies $K=1_A\otimes1_A$ exactly. An explicit construction when $\delta<1/28$ chooses one row support of $K$; in the other case the empty set suffices for the estimate.
+\end{theorem}
+\begin{proof}
+Write $\langle u,v\rangle=\mathbb E_x u(x)v(x)$ and $T_Ku(x)=\mathbb E_yK(x,y)u(y)$. In an orthonormal real eigenbasis, with eigenvalues $\lambda_i$, binary symmetry gives
+\[
+ p=\|K\|_2^2=\sum_i\lambda_i^2,\qquad t=\sum_i\lambda_i^3.
+\]
+Let $\lambda=\max_i\lambda_i>0$. Since $\lambda_i^3\le\lambda\lambda_i^2$ for every $i$, $t\le\lambda p\le p^{3/2}$. A unit eigenfunction $f\ge0$ for $\lambda$ exists: a unit maximizer of the Rayleigh quotient can be replaced by its absolute value because $K\ge0$. Define the orthogonal kernel residual $R=K-\lambda f\otimes f$ and
+\[
+ \sigma^2=\|R\|_2^2=p-\lambda^2\le(2\delta-\delta^2)p.
+\]
+Here $T_R f=0$ and $\|T_R\|_{\mathrm{op}}\le\sigma$. Assume $\delta<1/28$; otherwise take $A=\varnothing$. By the eigenfunction relation $q(x)=\langle K(x,\cdot),f\rangle=\lambda f(x)$, one has $\mathbb E q(x)^2=\lambda^2>0$ and $\mathbb E_x\|R(x,\cdot)\|_2^2=\sigma^2$. Thus some $x$ with $q=q(x)>0$ satisfies
+\[
+ \frac{\|R(x,\cdot)\|_2^2}{q^2}\le\frac{\sigma^2}{\lambda^2}.
+\]
+Indeed if every such row had strictly larger ratio, summing over those rows would already exceed total residual energy. Let $g(y)=K(x,y)=1_S(y)$ be that row, $d=\|g\|_2^2>0$, and $e=g/\sqrt d$. Orthogonality of the row residual to $f$ gives $d=q^2+\|R_x\|_2^2$. Hence $e=a f+w$ with $w\perp f$, $a=\langle e,f\rangle\ge0$, and
+\[
+ u=\|w\|_2^2=1-a^2
+ \le \frac{\sigma^2}{\lambda^2+\sigma^2}=\frac{\sigma^2}{p}.
+\]
+The operator norm bound on $R$ yields
+\[
+ \langle e,T_K e\rangle=\lambda(1-u)+\langle w,T_Rw\rangle
+ \ge \lambda-(\lambda+\sigma)u.
+\]
+Set $M=\lambda e\otimes e$. The squared error satisfies
+\begin{align*}
+ \|K-M\|_2^2
+ &=p+\lambda^2-2\lambda\langle e,T_K e\rangle\\
+ &\le\sigma^2+2\lambda(\lambda+\sigma)\frac{\sigma^2}{p}\\
+ &\le(2+\sqrt2)\sigma^2\le 7\delta p.
+\end{align*}
+For the penultimate line, use $2\lambda(\lambda+\sigma)\le(1+\sqrt2)(\lambda^2+\sigma^2)$, the largest eigenvalue inequality of the real quadratic form $2x^2+2xy$; for the last, $2+\sqrt2<7/2$ and $\sigma^2\le2\delta p$.
+
+The kernel $M$ equals the single nonnegative scalar $\lambda/d$ on $S\times S$ and zero elsewhere. Round every entry of $M$ to $1$ when it is at least $1/2$, and to $0$ otherwise, obtaining a binary kernel $J$. At every point where $J\ne K$, $|M-K|\ge 1/2$, whence
+\[
+ \mathbb E|J-K|\le4\|M-K\|_2^2\le28\delta p<p.
+\]
+If $\lambda/d<1/2$ the rounded kernel would vanish, with edit error $p$, impossible. So $J=1_S\otimes1_S$, and $S$ is nonempty. Taking $A=S$ proves all assertions; the density bound follows by averaging. When $\delta=0$ the same inequalities give zero edit error, including diagonal entries. The case $p=0$ (excluded for ratios) trivially gives the empty set.
+\end{proof}
+\section{The mixed direction premise, rather than ordinary moments}
+On a finite abelian group $V$, an abstract family $B_h\subset V$ for $h\in V$ satisfies reversal if $B_{-h}=B_h+h$. Then $K(x,y)=1_{B_{y-x}}(x)$ is symmetric. Its density is $p=\mathbb E_{x,h}1_{B_h}(x)$. Define the mixed two-edge and closed-triangle observables
+\[
+ U=\mathbb E_{x,h,k}1_{B_h}(x)1_{B_k}(x+h),\quad
+ T=\mathbb E_{x,h,k}1_{B_h}(x)1_{B_k}(x+h)1_{B_{h+k}}(x).
+\]
+The change of variables $(x,h,k)\mapsto(x,x+h,x+h+k)$ identifies $T=t$; $U-T\ge0$ measures failed transitivity of adjacent pair edges. For true intersections $B_h=A\cap(A-h)$, $T=U=\alpha^3=p^{3/2}$, including $B_0=A$. In particular the prior diagonal-only counterfamily is not repaired merely by individual spread. A sufficient near-integrability criterion is $U\ge(1-\eta)p^{3/2}$ and $U-T\le\xi p^{3/2}$, with $\eta,\xi\ge0$, $\eta+\xi\le1$. Theorem~\ref{thm:repair} then applies with $\delta=\eta+\xi$.
+
+The transitivity term cannot simply be dropped. Take a complete bipartite kernel with parts of masses $a,b$, $a+b\le1$. Then $p=2ab$, $U=ab(a+b)$, $T=0$; choosing ratios approaching $a/b=3+2\sqrt2$ makes $U/p^{3/2}$ approach one but leaves no closed triangles. Rational approximations on finite sets realize that behavior. Small ordinary fiber moments and reversal do not establish either mixed premise.
+\begin{corollary}[Diagonal transfer with exact factors]
+For the repaired set $A$ from Theorem~\ref{thm:repair}, write
+\[
+ D(K)=\mathbb E_{x,h}1_{h\ne0}K(x,x+h)K(x+2h,x+3h),
+\]
+where the ambient distribution remains uniform and the $h=0$ summand is zero. Then
+\[
+ |D(K)-\Lambda_4^*(A)|\le56\delta p,
+\]
+where $\Lambda_4^*(A)=\mathbb E_{x,h}1_{h\ne0}\prod_{j=0}^3 1_A(x+jh)$. In $\mathbb F_5^n$ these are proper four-term progressions. If the abstract family has diagonal exclusion, $D(K)=0$ and the actual set has $\Lambda_4^*(A)\le56\delta p$ and $\alpha^2\ge(1-28\delta)p$.
+\end{corollary}
+\begin{proof}
+For binary $a,b,c,d$, $|ab-cd|\le|a-c|+|b-d|$. Apply this to the two edges of $K$ and $1_A\otimes1_A$. Both $(x,h)\mapsto(x,x+h)$ and $(x,h)\mapsto(x+2h,x+3h)$ are bijections on $V^2$, and the nonnegative defect over $h\ne0$ is bounded by the full expectation. The two terms are therefore at most twice the error in \eqref{eq:edit}.
+\end{proof}
+\section{Boundary of the bridge}
+This is a sufficient stability result for a mixed-direction premise, not a proof that quadratic spread forces triangle saturation. In particular it does not assert an AP-free set for positive deficit, a new bound for $r_4$, or the desired polylogarithmic M03 mixing engine. Deriving useful $\eta,\xi$ from genuine additive structure, or constructing controlled counterexamples while preserving approximate integrability, remains a separate research question. Scaling matters: if $\delta=o(p)$, the error is $o(p^2)$, the natural four-point progression density scale, but no arbitrary-density construction of such kernels is supplied here. Finite enumerations accompanying this note test the inequality and diagonal transfer with exact arithmetic; the argument above, not the enumeration, proves the universal statement.
+\begin{thebibliography}{9}
+\bibitem{zhao} Y. Zhao, Graph theory and additive combinatorics, MIT 18.217 lecture notes (2019), maximum triangle density and graph limits. \url{https://yufeizhao.com/gtac/fa19/gtac19.pdf}. Contextual reference only; the explicit stability proof above is self-contained, and prior-art priority is not claimed.
+\end{thebibliography}
+\end{document}

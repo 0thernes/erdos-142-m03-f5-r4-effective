@@ -1,0 +1,53 @@
+{
+  "original_replay": "PASS",
+  "independent_dense_census": [
+    {
+      "n": 1,
+      "all_kernels": 2,
+      "positive_saturation": 1,
+      "near_regime": 1,
+      "nonclique_near": 0
+    },
+    {
+      "n": 2,
+      "all_kernels": 8,
+      "positive_saturation": 3,
+      "near_regime": 3,
+      "nonclique_near": 0
+    },
+    {
+      "n": 3,
+      "all_kernels": 64,
+      "positive_saturation": 7,
+      "near_regime": 7,
+      "nonclique_near": 0
+    },
+    {
+      "n": 4,
+      "all_kernels": 1024,
+      "positive_saturation": 15,
+      "near_regime": 15,
+      "nonclique_near": 0
+    },
+    {
+      "n": 5,
+      "all_kernels": 32768,
+      "positive_saturation": 31,
+      "near_regime": 31,
+      "nonclique_near": 0
+    }
+  ],
+  "near_regime_row_support_kernels": 57,
+  "qualifying_nonempty_rows": 129,
+  "all_row_support_diagonal_controls": 163840,
+  "larger_near_clique_controls": 91,
+  "larger_nonexact_near_controls": 91,
+  "rational_rayleigh_controls": 625,
+  "bipartite_wedge_ratio_squared": [
+    "49/48",
+    "289/290",
+    "9801/9802",
+    "332929/332930"
+  ],
+  "scope": "finite controls supporting independent analytic stability review; no derivation of premise from spread"
+}

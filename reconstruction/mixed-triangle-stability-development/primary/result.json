@@ -1,0 +1,46 @@
+{
+  "status": "PASS",
+  "graphs": [
+    {
+      "n": 1,
+      "graphs": 2,
+      "positive_edge_graphs": 1,
+      "exact_saturation_cases": 1,
+      "largest_minimal_edit": 0,
+      "proper_AP_transfer_checks": 0
+    },
+    {
+      "n": 2,
+      "graphs": 8,
+      "positive_edge_graphs": 7,
+      "exact_saturation_cases": 3,
+      "largest_minimal_edit": 2,
+      "proper_AP_transfer_checks": 0
+    },
+    {
+      "n": 3,
+      "graphs": 64,
+      "positive_edge_graphs": 63,
+      "exact_saturation_cases": 7,
+      "largest_minimal_edit": 4,
+      "proper_AP_transfer_checks": 0
+    },
+    {
+      "n": 4,
+      "graphs": 1024,
+      "positive_edge_graphs": 1023,
+      "exact_saturation_cases": 15,
+      "largest_minimal_edit": 8,
+      "proper_AP_transfer_checks": 0
+    },
+    {
+      "n": 5,
+      "graphs": 32768,
+      "positive_edge_graphs": 32767,
+      "exact_saturation_cases": 31,
+      "largest_minimal_edit": 12,
+      "proper_AP_transfer_checks": 32768
+    }
+  ],
+  "scope": "All symmetric binary kernels with loops through 5 vertices; exact squared inequalities, not a proof of the universal theorem."
+}

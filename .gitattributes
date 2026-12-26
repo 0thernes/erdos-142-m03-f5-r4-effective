@@ -16,3 +16,6 @@ reconstruction/affine-u2-telescope-refinement-development/** -text whitespace=cr
 
 # Preserve exact independently reviewed diagonal Kelley--Meka packet bytes.
 reconstruction/diagonal-kelley-integrability-barrier-development/** -text whitespace=cr-at-eol,-blank-at-eof,-blank-at-eol
+
+# Preserve exact independently reviewed mixed-triangle stability source and manifests.
+reconstruction/mixed-triangle-stability-development/** -text whitespace=cr-at-eol,-blank-at-eof,-blank-at-eol

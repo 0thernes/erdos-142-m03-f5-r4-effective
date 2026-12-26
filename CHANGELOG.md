@@ -2,6 +2,10 @@
 
 ## Unreleased development - 2026-12-26
 
+- Added independently reviewed mixed-triangle saturation and pair-fiber stability criterion, with exact portable tests. No inference of premise from spread, no new Lean or global bound.
+
+## Unreleased development - 2026-12-26
+
 - Added independently reviewed diagonal Kelley--Meka synthetic pair-family integrability obstruction. No new Lean, actual M03 mixing counterexample, global bound or release.
 
 ## Additional analytic development - 2026-12-26
