@@ -1,0 +1,16 @@
+{
+  "authenticated_primary_members": 6,
+  "primary_replay_exact": true,
+  "independent": {
+    "polar_entries": 46000,
+    "phase_ranks": 360,
+    "double_rank": 113,
+    "weighted_support_masks": 6468,
+    "strict_fourier_budgets": 648,
+    "flat_multiplicity": 28,
+    "covariance_extreme_controls": 5460,
+    "eta_margin_controls": 36,
+    "dependent_pencil_negative": 1
+  },
+  "scope": "Full arrowhead rank and weighted character counts, exact conditional-star covariance/flat incidence/tunable margins; same-degree dependent polar family outside hypotheses. No inverse, global, Lean."
+}

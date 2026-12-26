@@ -1,0 +1,137 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry}
+\geometry{margin=1in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{An arrowhead polar-rank budget for quadratic flat stars and a tunable relative terminal}
+\author{Research note, AI-assisted reconstruction}
+\date{December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+A two-flat shared-origin quadratic Fourier phase has an arrowhead polar matrix. We exploit its disjoint tail blocks to improve the rank reserve for a relative counting terminal: characters active on both flat legs force twice the joint quadratic rank, while the remaining rank-one-budget characters are substantially fewer. This yields a dimensional-complexity saving linear in the number of quadratic constraints, not a decimal refinement. A tunable relative occupancy terminal follows at any fixed flat dimension with a certified finite extremal cap. No low-density increment or global asymptotic claim is made.
+\end{abstract}
+\section{Quadratic coefficient arrays and arrowhead polar matrices}
+Let $V=\mathbb F_5^n$, and let $d_1$ affine linear polynomials have independent leading linears. Suppose $d_2\ge1$ quadratic polynomials have every nonzero linear combination's polar bilinear form of rank at least $R\ge1$. Write each quadratic homogeneous part as $\tfrac12 x^{\mathsf T}P_i x$, with symmetric polar matrix $P_i$. Let $W$ be a value atom of all $d=d_1+d_2$ polynomials.
+
+Fix flat dimension $q\ge1$ and put
+\[
+ v=q(q+1)/2,\quad u=q+v=q(q+3)/2,\quad
+ s=q d_1+u d_2,\quad a=5^{d_2}.
+\]
+As in the preceding quadratic-plane terminal, sample a shared origin $x$ and $\ell\in\{0,1,2\}$ independent ordered $q$-tuples of directions $H_j=(h_{j,1},\dots,h_{j,q})$. Record the constant polynomial values at $x$, and all nonconstant coefficients of $P(x+\sum_i z_i h_{j,i})$ on each leg. The array has $m=d+\ell s$ entries.
+
+A Fourier character on this array is a quadratic polynomial in the ambient variables $(x,H_1,H_2)$ (omit unused legs). For a quadratic $Q_i$, the linear-in-$z_b$ coefficient is $x^{\mathsf T}P_i h_{j,b}+L_i^Q(h_{j,b})$; the quadratic-in-$z_b$ coefficient is $\tfrac12 h_{j,b}^{\mathsf T}P_i h_{j,b}$, and the $z_bz_c$ coefficient for $b<c$ is $h_{j,b}^{\mathsf T}P_i h_{j,c}$. Thus its full polar matrix has arrowhead form
+\[
+ \mathcal P=
+ \begin{pmatrix}
+ A_0 & B_1 & B_2\\
+ B_1^{\mathsf T}&D_1&0\\
+ B_2^{\mathsf T}&0&D_2
+ \end{pmatrix}.
+\]
+Each scalar-block entry is a combination of the $P_i$; it has rank at least $R$ when its coefficient vector is nonzero. Linear coefficients change no polar block. Call a leg active when any of its $u d_2$ quadratic coefficient entries has nonzero character coefficient. The pure-tail part comprises its $v d_2$ entries corresponding to quadratic-in-$z$ coefficients.
+
+\begin{lemma}
+Every nonzero quadratic character array has full polar rank at least $R$. All such arrays except the constant-only case and the case of exactly one active leg with nonzero pure-tail part have rank at least $2R$.
+\end{lemma}
+\begin{proof}
+Any nonzero quadratic coefficient vector occurs in one specific matrix block, of rank at least $R$, so the full matrix has at least that rank. If an active leg has zero pure-tail part, its $D_j=0$ and its $B_j$ has a nonzero block of rank at least $R$. The principal saddle matrix
+\[
+ \begin{pmatrix}A_0&B_j\\ B_j^{\mathsf T}&0\end{pmatrix}
+\]
+has rank at least $2\operatorname{rank}B_j$: its image contains $\operatorname{im}B_j\times\{0\}$, and its projection onto the bottom coordinates contains $\operatorname{im}B_j^{\mathsf T}$. If both legs have nonzero pure-tail part, each $D_j$ has a nonzero block of rank at least $R$, and the principal block diagonal matrix $\operatorname{diag}(D_1,D_2)$ has rank at least $2R$. These cases cover every array outside the stated exceptions for $\ell\le2$. The exceptions only indicate a conservative budget; their rank is not asserted exactly $R$.
+\end{proof}
+
+A phase with no nonzero quadratic coefficients and some nonzero affine-linear coefficient has mean zero: its independent leading functions contribute a nonzero linear form on at least one independently sampled variable. For a phase with quadratic polar rank $r$, direct differencing yields absolute mean at most $5^{-r/2}$; indeed the average over the first variable in the squared mean vanishes except on the polar kernel. This applies to the full arrowhead matrix in the product space; it needs no diagonal-pivot choice.
+
+\section{Exact weighted character count}
+There are $5^{(1+\ell q)d_1}$ choices of linear character entries. Among quadratic arrays, the potentially lower-rank exceptions have total count
+\[
+ C_\ell=(a-1)+\ell a^{1+q}(a^v-1).
+\]
+The first term requires a nonzero constant combination and no active legs. In the second, choose the leg, any constant vector, any of its $q$ mixed vectors and a nonzero pure-tail vector; all other legs vanish. The number of all nonzero quadratic arrays is $a^{1+\ell u}-1$. Fourier inversion therefore bounds every prescribed coefficient-array probability by $5^{-m}(1+\theta_\ell)$, with
+\[
+ |\theta_\ell|\le 5^{(1+\ell q)d_1}
+ \left(C_\ell5^{-R/2}
+ +(a^{1+\ell u}-1-C_\ell)5^{-R}\right).             \tag{1}
+\]
+This is a joint rank-sensitive Fourier budget, not actual cancellation between distinct characters.
+
+\begin{theorem}[Improved uniform reserve]
+Let $k\ge1$ be an integer and assume
+\[
+ R\ge2\big((1+2q)d_1+(1+u)d_2+k\big)+1.              \tag{2}
+\]
+Then the relative error in (1) is strictly less than $\epsilon=5^{-k}$ simultaneously for $\ell=0,1,2$. For $d_2=0$ the error instead vanishes identically with no quadratic rank assumption.
+\end{theorem}
+\begin{proof}
+Since $a\ge5$ and $\ell\le2$, $C_\ell<2a^{1+u}$. The rank-$R$ contribution is strictly less than $2\epsilon/\sqrt5$. The rank-$2R$ contribution is at most
+\[
+ 5^{(1+2q)d_1+(1+2u)d_2-R}
+ \le \epsilon\,5^{-(1+2q)d_1-d_2-k-1}
+ \le \epsilon\,5^{-k-2}.
+\]
+Finally $2/\sqrt5<9/10$ by squaring, and $5^{-k-2}\le1/125$. The sum is $<\epsilon$. The pure linear case follows from surjectivity of the independent linear coefficient maps, equivalently character orthogonality.
+\end{proof}
+At $k=8$, (2) improves the naive reserve $2(d+2s+8)$ by $2u d_2-1$, for $d_2\ge1$. This is a saving of $10d_2-1$ for two-planes and $18d_2-1$ for three-flats, with no change to the specified density thresholds or the dimension slack in those applications. The saving uses actual matrix rank, and does not require finding new high-rank atoms from inverse output.
+
+\section{General flat incidence and tunable terminal}
+For this section assume $q\ge2$, $n\ge s+j$ and $j\ge1$ integer. Write $N=5^n$, $M=5^q$, and $b_q=\prod_{i=0}^{q-1}(M-5^i)$. The probability a uniform ordered tuple of $q$ directions is dependent is at most
+\[
+ N^{-1}(1+5+\cdots+5^{q-1})=N^{-1}H_q,\qquad
+ H_q=(5^q-1)/4.
+\]
+Define $\Delta=H_q5^{-j}$, $\mu=(1-\epsilon)/(1+\epsilon)-\Delta$, and assume $\mu>0$. Since $H_q>5^{q-1}$ for $q\ge2$, this implies $j\ge q$, so $n\ge q$ and the ambient flat multiplicity is defined. On $W$, let $Z(x)$ be the normalized count $5^s$ times the probability a random $q$-tuple generates a contained (possibly degenerate) flat. The one/two-leg estimates imply, exactly as in the preceding plane theorem,
+\[
+ \mathbb E_W Z\ge(1-\epsilon)/(1+\epsilon),\qquad
+ \mathbb E_W(Z-1)^2\le4\epsilon/(1-\epsilon).
+\]
+Indeed conditional independence of the two legs gives the second moment as $5^{2s}\tau_2/\tau_0$; expansion gives the combination of three relative errors bounded by $4\epsilon$. Remove the normalized dependent count $z(x)\in[0,\Delta]$, and put $Y=Z-z$. Then $\mathbb E_WY\ge\mu$. For a subset $A\subset W$ of relative density $\alpha$, set
+\[
+ e(\alpha)=\sqrt{4\epsilon/(1-\epsilon)}\sqrt{\alpha(1-\alpha)}
+       +\Delta\alpha(1-\alpha),\qquad
+ \rho_0=\max(0,\alpha-e(\alpha)/\mu).
+\]
+Cauchy--Schwarz on $Z$ and the range bound on $z$ give these covariance estimates exactly. Each contained flat has $M$ origins and $b_q$ ordered independent bases, giving $F_W=|W|N^q5^{-s}\mathbb E_WY/(M b_q)$ contained flats. Mean occupancy fraction on those flats is $\rho=\mathbb E_W1_A Y/\mathbb E_WY\ge\rho_0$.
+
+If $\psi_q$ is a nonnegative, increasing convex minorant for the number of distinct proper four-sets at all integer occupancies of $\mathbb F_5^q$, Jensen gives total contained-flat ordered AP count at least $4F_W\psi_q(M\rho_0)$. Every proper AP spans a unique line. Its ambient $q$-flat multiplicity is
+\[
+ \prod_{i=1}^{q-1}\frac{N-5^i}{M-5^i}
+ <\frac{N^{q-1}(M-1)}{b_q}.
+\]
+This is obtained either by quotienting the line direction and counting ordered bases or by incidence of all affine $q$-flats and their proper ordered pairs. No uniformity of contained-flat incidence around individual lines is assumed. Thus the normalized proper AP count has lower bound
+\[
+ \Lambda_4^*(A)\ge \frac{4(1-\epsilon)\mu}{M(M-1)}
+                  5^{-(d+s)}\psi_q(M\rho_0).         \tag{3}
+\]
+The atom probability is greater than $(1-\epsilon)5^{-d}$, so equality convention in (3) is conservative.
+
+\begin{theorem}[Tunable cap terminal]
+Suppose a verified finite cap gives $r_4(\mathbb F_5^q)\le b<M$ and write $\kappa=b/M$. For any $0<\eta\le1-\kappa$, choose $k,j\ge1$ so that $5^{-k}\le\eta^2/16$ and $H_q5^{-j}\le\eta/4$. Under (2), $n\ge s+j$ and the stated leading-linear/rank hypotheses, every $A\subset W$ of relative density $\alpha\ge\kappa+\eta$ satisfies
+\[
+ \Lambda_4^*(A)>\frac{\eta}{M-1}\,5^{-(d+s)}.
+\]
+For $d_2=0$ the same sufficient estimates use exact linear uniformity.
+\end{theorem}
+\begin{proof}
+Every subset $S$ of the finite flat has at least $|S|-b$ distinct four-sets: greedily remove at most one point per four-set to leave a progression-free subset. Thus the sum of ordered proper counts over contained flats is at least four times the occupancy excess over $b$. The weighted excess bound is
+\[
+ \mathbb E_W[(1_A-\kappa)Y]\ge
+ (\alpha-\kappa)\mu-e(\alpha).
+\]
+Since $\eta\le1$, $\epsilon\le\eta^2/16\le1/16$, $\Delta\le\eta/4$.
+In fact $\mu\ge1-2\epsilon-\Delta\ge5/8$ (this bound remains valid without any positive lower bound on $\kappa$). Also $e(\alpha)\le\sqrt{\epsilon/(1-\epsilon)}+\Delta/4\le\eta/3+\eta/16$; the square comparison follows from $16-\eta^2\ge15>9$. Hence the margin is at least $(5/8-1/3-1/16)\eta=11\eta/48$. To obtain the displayed bound, use the sharper fact that the second moment term is at most $\eta/\sqrt{15}$, and
+\[
+ \frac58-\frac1{\sqrt{15}}-\frac1{16}>\frac3{10}
+\]
+since $1/\sqrt{15}<21/80$ by squaring. Then $(1-\epsilon)$ times the margin is greater than $(15/16)(3/10)\eta>\eta/4$. Sum the excess over all flats, divide by the ambient multiplicity upper bound and $N^2$ as above; the factor is $4(1-\epsilon)5^{-(d+s)}/(M-1)$. This gives the claim.
+\end{proof}
+For the reviewed plane cap $b=11,M=25$ or three-space upper cap $b=48,M=125$, the threshold approaches $11/25$ or $48/125$ respectively with logarithmic reserve in $1/\eta$. This does not raise sparse density into that terminal. The three-space convex minorant may be used directly in (3) for stronger quantitative counts where applicable; the cap statement does not require its exact attainability.
+
+\section{Scope}
+This replaces a coarse maximum-error Fourier reserve within the established actual high-rank strategy. It neither supplies such rank on arbitrary sparse sets nor proves a relative inverse theorem, polylogarithmic iteration, integer transfer, new global four-progression bound, or novelty. The finite cap and convex inputs are earlier independently reviewed results; matrix and quantitative derivations above are self-contained. No new Lean claim.
+\begin{thebibliography}{9}
+\bibitem{quad} A. S. Donahue, \emph{A high-rank quadratic plane terminal at relative density $221/500$ over $\mathbb F_5$}, December 2026. Primary seal \texttt{3d6e0e1ce7af2ea1801dd393b43fd94c4f8ed66eebaad15df7961d62ed604c5a}, independent \texttt{8bd614f2823481a15c518f08c27301f5370c4db8b50c65a97e7aa914f519b822}.
+\bibitem{three} A. S. Donahue, \emph{Three-dimensional incidence certificates and convex supersaturation for four-progressions over $\mathbb F_5$}, December 2026. Primary seal \texttt{5a4cd424f788800a0d158f6895b80e1638723f9ca1d26e8f7422d90ebc8f5269}, independent \texttt{14e3716d794eb34da35c6517789d4a4f8b595c57e6cfb844db3437d6fea8346d}.
+\end{thebibliography}
+\end{document}

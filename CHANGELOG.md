@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased development - 2026-12-26
+
+- Added independently reviewed arrowhead rank-sensitive Fourier reserve and tunable high-rank flat terminal. No sparse iteration, new global bound, Lean or release.
+
 ## Additional finite 3-space and uniform-flat analytical development - 2026-12-26
 
 - Added independently reviewed scoped F5³ incidence, convex supersaturation and uniform relative flat terminal bridge. No new Lean declarations or release.

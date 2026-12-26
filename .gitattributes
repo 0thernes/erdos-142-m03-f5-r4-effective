@@ -29,3 +29,6 @@ reconstruction/quadratic-plane-terminal-development/** -text whitespace=cr-at-eo
 # Preserve exact independently reviewed finite-incidence and uniform terminal source bytes.
 reconstruction/f5-three-space-incidence-development/** -text whitespace=cr-at-eol,-blank-at-eof,-blank-at-eol
 reconstruction/uniform-flat-terminal-bridge-development/** -text whitespace=cr-at-eol,-blank-at-eof,-blank-at-eol
+
+# Preserve exact reviewed arrowhead quadratic-flat source, receipts and manifests.
+reconstruction/arrowhead-quadratic-flat-rank-development/** -text whitespace=cr-at-eol,-blank-at-eof,-blank-at-eol

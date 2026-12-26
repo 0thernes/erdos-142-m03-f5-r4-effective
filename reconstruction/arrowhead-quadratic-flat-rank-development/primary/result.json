@@ -1,0 +1,53 @@
+{
+  "authenticated_prior_members": 30,
+  "shared_pencil_rank_controls": 630,
+  "forced_rank_two_controls": 203,
+  "exclusive_category_full_small_arrays": 3255,
+  "actual_phase_polar_difference_entries": 2256,
+  "rational_uniform_reserve_controls": 1500,
+  "tunable_examples": [
+    {
+      "q": 2,
+      "cap": 11,
+      "eta": "1/100",
+      "k": 8,
+      "j": 5
+    },
+    {
+      "q": 2,
+      "cap": 11,
+      "eta": "1/1000",
+      "k": 11,
+      "j": 7
+    },
+    {
+      "q": 2,
+      "cap": 11,
+      "eta": "1/5000",
+      "k": 13,
+      "j": 8
+    },
+    {
+      "q": 3,
+      "cap": 48,
+      "eta": "1/100",
+      "k": 8,
+      "j": 6
+    },
+    {
+      "q": 3,
+      "cap": 48,
+      "eta": "1/1000",
+      "k": 11,
+      "j": 8
+    },
+    {
+      "q": 3,
+      "cap": 48,
+      "eta": "1/5000",
+      "k": 13,
+      "j": 9
+    }
+  ],
+  "scope": "general quadratic flat-star rank reserve and conditional terminal only; no low-density iteration or global claim"
+}
