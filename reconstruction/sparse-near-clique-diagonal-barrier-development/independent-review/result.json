@@ -1,0 +1,25 @@
+{
+  "pins": {
+    "Dot-M03-SparseNearCliqueDiagonalBarrier-2026-12-26": "f4cabea0267c0c7d3e8fec01fc7ed0e8401645bbcced7fd754ccc5b9f42ca210",
+    "Dot-M03-DiagonalKelleyIntegrabilityBarrier-2026-12-26": "ef8097b61b1415e56c9b570de916531bcb5e1c81b7a7f386f4fdc67e3239133f",
+    "Dot-M03-DiagonalKelleyIntegrabilityBarrier-IndependentReview-2026-12-26": "3a3ba585b4f8a2de66bc9dde57996f5a2b8758fe9b853d0b5d7f8eef245f8643",
+    "Dot-M03-MixedTriangleStability-2026-12-26": "70c8787b5aa3932c2ab443ba2e208df2b53645401582ce574ebdbc85acd1ca96",
+    "Dot-M03-MixedTriangleStability-IndependentReview-2026-12-26": "bf2f9f91ff4161a7afc323a2a74c9ea8b39f21a8e54f41be36b3f263ab73fac3"
+  },
+  "authenticated_members": 24,
+  "worst_case_constant_controls": 246,
+  "direct_proper_pair_checks": 15500,
+  "finite_example": {
+    "points": 17,
+    "retained_edges": 265,
+    "removed_edges": 24,
+    "triangles": 3857,
+    "proper_AP": 8,
+    "D": 0,
+    "max_deleted_degree": 3,
+    "overlap": 72,
+    "nearest_subclique_count": 131072,
+    "unique_min_edit": 24
+  },
+  "scope": "analytic synthetic pair kernel, finite illustration only; no actual AP-free set"
+}

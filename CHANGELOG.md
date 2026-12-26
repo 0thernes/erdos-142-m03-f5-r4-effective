@@ -2,6 +2,10 @@
 
 ## Unreleased development - 2026-12-26
 
+- Added independently reviewed synthetic sparse near-clique diagonal counterfamily; no actual M03 counterexample, new global bound, Lean or release.
+
+## Unreleased development - 2026-12-26
+
 - Added independently reviewed arrowhead rank-sensitive Fourier reserve and tunable high-rank flat terminal. No sparse iteration, new global bound, Lean or release.
 
 ## Additional finite 3-space and uniform-flat analytical development - 2026-12-26

@@ -32,3 +32,6 @@ reconstruction/uniform-flat-terminal-bridge-development/** -text whitespace=cr-a
 
 # Preserve exact reviewed arrowhead quadratic-flat source, receipts and manifests.
 reconstruction/arrowhead-quadratic-flat-rank-development/** -text whitespace=cr-at-eol,-blank-at-eof,-blank-at-eol
+
+# Preserve exact reviewed sparse near-clique source, receipts and manifests.
+reconstruction/sparse-near-clique-diagonal-barrier-development/** -text whitespace=cr-at-eol,-blank-at-eof,-blank-at-eol

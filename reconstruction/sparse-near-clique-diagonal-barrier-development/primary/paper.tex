@@ -1,0 +1,157 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry}
+\geometry{margin=1in}
+\newtheorem{theorem}{Theorem}
+\title{A sparse near-clique obstruction at the natural four-progression repair scale}
+\author{Research note, AI-assisted reconstruction}
+\date{December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+A reversal-compatible pair kernel can have zero proper four-progression diagonal, simultaneous strong cell spread and arbitrarily small individual higher difference moments, yet be close to a single clique with triangle deficit only of order its pair density. We construct such kernels by deleting all pair edges on overoccupied affine lines from a random actual clique. The original random set is the unique nearest clique; its repair error and its own proper four-progression count are both of the natural squared-pair-density order. Consequently the $o(p)$ triangle-deficit scale needed for an $o(p^2)$ edit argument cannot be replaced by merely $\delta=O(p)$ using these properties alone. This is an abstract near-integrable countermodel, not a progression-free subset or a disproof of actual M03 mixing.
+\end{abstract}
+\section{Exact construction}
+Let $V=\mathbb F_5^n$, $N=5^n$, and let $A$ be an independent Bernoulli subset of parameter $0<a\le1/5$. Put $b=|A|/N$. Define a symmetric binary kernel $K$ by retaining the clique $1_A(x)1_A(y)$ on the diagonal $x=y$, and for $x\ne y$ retaining such an edge if and only if the unique affine line through $x,y$ contains at most three points of $A$. Define
+\[
+ B_h=\{x:K(x,x+h)=1\},\quad
+ p=\mathbb E_{x,y}K(x,y),\quad
+ e=b^2-p,\quad
+ t=\mathbb E_{x,y,z}K(x,y)K(y,z)K(z,x).
+\]
+Thus $B_0=A$, reversal is exact, and
+\[
+ D(K)=\mathbb E_{x,h}1_{h\ne0}K(x,x+h)K(x+2h,x+3h)=0.
+\]
+Indeed any such pair of retained edges would place four distinct points on their common line, contrary to the retention rule. For $h\ne0$, the probability a fixed point belongs to $B_h$ is
+\[
+ \beta=a^2\big((1-a)^3+3a(1-a)^2\big)
+       =a^2(1-3a^2+2a^3),
+\]
+because given its two endpoints present, at most one of the other three points may be present.
+
+\section{Simultaneous sparse spread and small ordinary moments}
+A test cell is any nonempty intersection of at most $r$ affine and at most $r$ quadratic equations, of arbitrary ranks. Put $C_n=1+n+n(n+1)/2$ and
+$T_n=(r+1)^2 5^{r(n+C_n+3)}$; this bounds the number of such cells by counting ordered defining equations. Every nonempty cell has size at least $5^{n-12r}$. To see this, its $\mathbb F_5$-valued indicator is a product of factors $1-(P-c)^4$, of total degree at most $12r$. Reduce modulo $X_i^5-X_i$, without increasing degree. A nonzero reduced polynomial of total degree $D$ has support size at least $5^{n-D}$ by induction on variables: if its degree $k$ in the last variable is positive, the highest coefficient is a nonzero polynomial of degree at most $D-k$, and on every nonzero specialization the remaining univariate of degree at most four has at least one nonzero value. For $k=0$, multiply the preceding support by five. The lower estimate is trivial when below one.
+
+\begin{theorem}
+For any integer budgets $r\ge0,R\ge1$ and $0<\zeta<1$, choose
+\[
+ 0<\epsilon\le\min(a^2/100,\zeta^2/8,1/100).
+\]
+Choose $n$ sufficiently large that $N\ge100/a^3$ and
+$N\ge5(4/(\beta\zeta^2))^R$, and that
+\[
+ 2NT_n e^{-2\epsilon^2\beta^2 5^{n-12r}/5}
+ +2N^2 e^{-N\epsilon^2\beta^4/10}
+ +N e^{-N a^6/2}<1.                                \tag{1}
+\]
+There exists a realization of $K$ satisfying simultaneously:
+\begin{enumerate}
+\item For every nonempty test cell, $B_h$ has density in $[(1-\epsilon)\beta,(1+\epsilon)\beta]$ for $h\ne0$, and $B_0=A$ has density in $[(1-\epsilon)a,(1+\epsilon)a]$. Each density ratio to the corresponding fiber's global density is at most $1+3\epsilon$.
+\item If $g_h=1_{B_h}/(|B_h|/N)-1$, then for every $h$ (including zero) and all integers $1\le s\le R$,
+\[
+ \left(\mathbb E_d|(g_h\circ g_h)(d)|^s\right)^{1/(2s)}
+ \le\zeta,\qquad
+ (g_h\circ g_h)(d)=\mathbb E_x g_h(x)g_h(x+d).
+\]
+\item The removed-edge density satisfies $e\in[(5/2)a^4,4a^4]$. The maximal normalized removed degree is at most $4a^3<b/4$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For fixed nonzero $h$, all $B_h$ values on a coset of $\langle h\rangle$ depend only on the five independent $A$ coordinates on that coset. Distinct cosets use independent inputs. In a cell $C$, the corresponding line contribution is between zero and $|C\cap L|\le5$, with sum of squared ranges at most $5|C|$. Hoeffding's inequality therefore gives failure probability at most $2e^{-2\epsilon^2\beta^2 |C|/5}$ for that cell's prescribed density deviation. The zero fiber $A$ has independent point inputs with no larger probability bound because $a\ge\beta$. The first term of (1) covers the $N$ fibers and all cells, including $V$.
+
+For a fixed nonzero $h$ and $d\notin\langle h\rangle$, the points $x,x+d$ lie on distinct $h$-lines, so the expected autocorrelation
+$C_h(d)=\mathbb E_x1_{B_h}(x)1_{B_h}(x+d)$ is $\beta^2$. Changing one whole line of Bernoulli inputs changes at most five membership indicators, each affecting at most two ordered pair summands. Thus $C_h(d)$ has bounded differences at most $10/N$ on each of $N/5$ independent lines. The two-sided McDiarmid bound yields
+$2e^{-N\epsilon^2\beta^4/10}$ for deviation greater than $\epsilon\beta^2$. For $h=0,d\ne0$, its expectation is $a^2$, and the $N$ independent point inputs have differences at most $2/N$; the same weaker probability bound suffices. The second term of (1) covers all these events.
+
+Let $\gamma_h$ denote $\beta$ for $h\ne0$ and $a$ for $h=0$, and $\beta_h=|B_h|/N$. On the two good events, the density ratio is at most $(1+\epsilon)/(1-\epsilon)\le1+3\epsilon$, and each nonexceptional shift satisfies
+\[
+ |(g_h\circ g_h)(d)|=|C_h(d)/\beta_h^2-1|
+ \le(3\epsilon+\epsilon^2)/(1-\epsilon)^2\le4\epsilon.
+\]
+There are at most five exceptional shifts in every fiber. By Cauchy--Schwarz their absolute autocorrelation is at most $\beta_h^{-1}-1\le2/\beta$. Hence the absolute moment to power $2s$ is at most
+\[
+ (4\epsilon)^s+(5/N)(2/\beta)^s
+ \le2(\zeta^2/2)^s\le\zeta^{2s}
+\]
+uniformly $s\le R$.
+
+For an $x\in A$, condition on its selection. The $(N-1)/4$ lines through $x$ have disjoint sets of four other points, so their occupancies outside $x$ are independent $\operatorname{Bin}(4,a)$ variables $J$. Removed-neighbor count from that line is $J1_{J\ge3}$, with expectation $12a^3-8a^4\le12a^3$ and range $[0,4]$. Define $\ell(x)=\mathbb E_y(1_A(x)1_A(y)-K(x,y))$. Its conditional expectation is at most $3a^3$. Hoeffding with sum squared ranges at most $4/N$ gives
+$\Pr(\ell(x)>4a^3\mid x\in A)\le e^{-Na^6/2}$. If $x\notin A$ its removed degree is zero. Union over $x$ gives the third term of (1). All three good events coexist.
+
+Write $\ell_{\max}=\max_x\ell(x)$ and note $b\in[(1-\epsilon)a,(1+\epsilon)a]$. The pair density obeys
+\[
+ p=b/N+(1-1/N)\overline\beta,\quad
+ (1-\epsilon)\beta\le\overline\beta\le(1+\epsilon)\beta .
+\]
+Consequently
+\[
+ \begin{split}
+ e&\le a^2-\beta+(4\epsilon+1/N)a^2
+       \le4a^4,\\
+ e&\ge a^2-\beta-3\epsilon a^2-(1+\epsilon)a/N
+       \ge(5/2)a^4 .
+ \end{split}
+\]
+For the upper bound use $b^2\le(1+3\epsilon)a^2$ and $p\ge\beta-(\epsilon+1/N)\beta$; for the lower use $b^2\ge(1-2\epsilon)a^2$ and $p\le(1+\epsilon)\beta+b/N$. The constants follow from $a\le1/5$, $\epsilon\le a^2/100$, $N^{-1}\le a^3/100$ and $a^2-\beta=(3-2a)a^4$. Also $\ell_{\max}\le4a^3<b/4$ since $b\ge99a/100$. This proves the theorem. For fixed parameters, (1) is eventually satisfied because $5^n$ grows exponentially while $\log T_n=O_r(n^2)$.
+\end{proof}
+
+For entirely rational sufficient dimension checks, put $B=r(n+C_n+3)$. It suffices in addition to the two displayed lower bounds on $N$ to require
+\[
+ \begin{split}
+ 2\epsilon^2\beta^2 5^{n-12r}/5&\ge4+3n+2(r+1)+3B,\\
+ N\epsilon^2\beta^4/10&\ge4+6n,\qquad
+ Na^6/2\ge3+3n.
+ \end{split}
+\]
+Indeed $5<2^3$, $r+1\le2^{r+1}$ and $e>2$ for the exponential base, so each union term is at most $1/8$.
+
+\section{The deficit and optimal repair are of sharp order}
+Let $\delta=1-t/p^{3/2}$ for the realized kernel. The preceding estimates give $4a^2/5\le p\le b^2\le21a^2/20$: the lower bound uses $\beta\ge(22/25)a^2$, $\epsilon,1/N\le a^2/100$; the upper is immediate from $b\le(1+\epsilon)a$. In particular $p>0$.
+
+\begin{theorem}
+For every good realization above,
+\[
+ p\le\delta\le17p,\qquad 2p^2\le e\le7p^2.
+\]
+Moreover $A$ is the unique closest set for a binary single-clique repair in ordered edit distance. Its own normalized proper four-progression probability obeys
+\[
+ e/3\le\Lambda_4^*(A)\le e.
+\]
+\end{theorem}
+\begin{proof}
+All missing edges lie inside the original clique. In a uniform triple rooted in $A^3$, a specified missing ordered edge event has ambient probability $be$, and any two such events have probability $\mathbb E_x\ell(x)^2\le\ell_{\max}e$. By inclusion-exclusion (or the two-term Bonferroni inequality),
+\[
+ 3be-3\ell_{\max}e\le b^3-t\le3be.
+\]
+Since $\ell_{\max}<b/4$, $t\le b^3-(9/4)be$. Convexity gives
+$p^{3/2}=(b^2-e)^{3/2}\ge b^3-(3/2)be$, so
+$p^{3/2}-t\ge(3/4)be$. The upper triangle deficit follows from
+$t\ge b^3-3be$ and $p^{3/2}\le b^3$, hence
+\[
+ (3/4)e/b^2\le\delta\le3e/b^2 .
+\]
+If the latter lower bound for $t$ were negative the upper inequality for $\delta$ would be trivial; here $e/b^2<1/3$ by the proved estimates. Substituting $e\ge(5/2)a^4$, $b^2\le21a^2/20$, $e\le4a^4$ and $b\ge99a/100$ yields
+$\delta\ge(25/14)a^2\ge p$ and $\delta<13a^2\le17p$.
+The edit-scale inequalities follow from $p^2\le(21/20)^2a^4$ and $p^2\ge(4/5)^2a^4$.
+
+For any single-clique repair $1_S\otimes1_S$, removing points outside $A$ strictly improves its edit distance if such a point exists, since the kernel vanishes whenever either input is outside $A$ (including its diagonal). Thus any nearest repair has $S\subseteq A$. Write $r=|A\setminus S|/N$. The total ambient ordered pairs affected by deleting those vertices from the clique is $2br-r^2$, and at most $2r\ell_{\max}$ of these were missing edges. Hence the change in edit relative to $A$ is at least
+\[
+ 2br-r^2-4r\ell_{\max}\ge r(b-4\ell_{\max})>0
+\]
+if $r>0$. So $A$ is the unique minimizer, and its error is exactly $e$.
+
+Finally every line with exactly four or five $A$-points contributes respectively $12$ or $20$ removed ordered edges, and $4$ or $20$ proper ordered APs. Lines with fewer contribute neither. Each proper ordered pair has a unique line. Dividing by $N^2$ and summing proves the displayed two-sided count bound.
+\end{proof}
+
+\section{Research consequence}
+The previous mixed-triangle repair bound $28\delta p$ would require $\delta=o(p)$ for its guarantee to be below the natural proper progression density scale $p^2$. This family shows the scale is not an artifact of a loose bound: at $\delta=\Theta(p)$, with actual $p$ arbitrarily small, even the optimum binary single-clique repair incurs $\Theta(p^2)$ edits. It obeys the exact diagonal exclusion, reversal, arbitrary bounded-complexity individual spread and arbitrarily small predetermined ordinary higher moments. Its unique nearest actual set nevertheless has proper AP density at least $2p^2/3$. Also it is not exactly integrable, since its diagonal identifies $A$ and some clique edges are removed.
+
+This is a stronger synthetic obstruction than a deliberately independent-fiber construction: it is a small deletion perturbation of an actual pair kernel. It does not refute the desired M03 mixing theorem for actual subsets, and cannot be used to infer a four-progression-free set. A successful sparse repair argument must exploit genuine exact integrability, obtain the stricter deficit scale, or use different directional information in the repair. No claim is made that these hypotheses exhaust all possible useful mixed tests. No new global bounds or Lean claim.
+\begin{thebibliography}{9}
+\bibitem{mixed} A. S. Donahue, \emph{Quantitative repair of pair-fiber integrability from mixed triangle saturation}, December 2026. Primary seal \texttt{70c8787b5aa3932c2ab443ba2e208df2b53645401582ce574ebdbc85acd1ca96}, independent \texttt{bf2f9f91ff4161a7afc323a2a74c9ea8b39f21a8e54f41be36b3f263ab73fac3}.
+\bibitem{diag} A. S. Donahue, \emph{A diagonal Kelley--Meka moment obstruction for pair-fiber four-progression arguments}, December 2026. Primary seal \texttt{ef8097b61b1415e56c9b570de916531bcb5e1c81b7a7f386f4fdc67e3239133f}, independent \texttt{3a3ba585b4f8a2de66bc9dde57996f5a2b8758fe9b853d0b5d7f8eef245f8643}.
+\bibitem{hoeffding} W. Hoeffding, Probability inequalities for sums of bounded random variables, J. Amer. Statist. Assoc. 58 (1963), 13--30.
+\bibitem{mcdiarmid} C. McDiarmid, On the method of bounded differences, Surveys in Combinatorics (1989), 148--188.
+\end{thebibliography}
+\end{document}

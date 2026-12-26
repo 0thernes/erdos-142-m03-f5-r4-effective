@@ -1,0 +1,81 @@
+{
+  "prior_authenticated_members": 18,
+  "line_bernoulli_controls": 128,
+  "dimension_budgets": 54,
+  "dimension_examples": [
+    [
+      "1/5",
+      "1/4",
+      0,
+      1,
+      23
+    ],
+    [
+      "1/5",
+      "1/4",
+      0,
+      4,
+      23
+    ],
+    [
+      "1/5",
+      "1/4",
+      0,
+      8,
+      39
+    ],
+    [
+      "1/125",
+      "1/10",
+      5,
+      1,
+      98
+    ],
+    [
+      "1/125",
+      "1/10",
+      5,
+      4,
+      98
+    ],
+    [
+      "1/125",
+      "1/10",
+      5,
+      8,
+      98
+    ]
+  ],
+  "abstract_nearest_clique_controls": 3712,
+  "actual_affine_kernel_controls": 80,
+  "finite_actual_example": [
+    {
+      "points": [
+        18,
+        28,
+        36,
+        37,
+        52,
+        65,
+        67,
+        75,
+        84,
+        96,
+        104,
+        105,
+        109,
+        111,
+        114,
+        119,
+        121
+      ],
+      "p": "53/3125",
+      "edit": "24/15625",
+      "triangle": "3857/1953125",
+      "proper_AP": "8/15625",
+      "max_deleted_degree": "3/125",
+      "scope": "finite geometry illustration only; simultaneous spread/moment theorem is probabilistic"
+    }
+  ],
+  "scope": "synthetic near-integrable kernels, not actual AP-free sets; exact sparsity/repair-scale obstruction only"
+}
