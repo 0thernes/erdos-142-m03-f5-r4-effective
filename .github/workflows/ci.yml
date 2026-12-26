@@ -67,6 +67,11 @@ jobs:
         run: |
           python3 -B reconstruction/quadratic-plane-terminal-development/verify.py
 
+      - name: Verify F5 three-space incidence and uniform finite-flat terminal
+        run: |
+          python3 -B reconstruction/f5-three-space-incidence-development/verify.py --compile
+          python3 -B reconstruction/uniform-flat-terminal-bridge-development/verify.py
+
       - name: Verify SHA-256 checksums manifest
         run: |
           sha256sum --strict -c CHECKSUMS.sha256

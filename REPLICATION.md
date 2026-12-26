@@ -45,3 +45,11 @@ tectonic -X compile main.tex --outdir build --keep-intermediates
 - [Separate telescope refinement](reconstruction/affine-u2-telescope-refinement-development/README.md): 42/111 sufficient constants, same inverse exponent and all other hypotheses; not substituted into the previous PFR proof.
 
 All are independently mathematically reviewed with portable finite controls. No new Lean theorem, polylogarithmic density iteration, integer transfer, asymptotic r4 improvement, or global Erdős #142 closure. Frozen v1.0.0 release unchanged.
+
+
+## Three-space incidence and uniform flat terminal (analytic development)
+
+- [F5³ finite incidence and convex supersaturation](reconstruction/f5-three-space-incidence-development/README.md): independently reviewed 42 ≤ r4(F5³) ≤ 48, exact 42-point witness, 17 exact rational lower-bound duals for occupancies49–65. Convex all-dimensional 3-flat minorant and mixed triangle deficit179/412580 at p=1/5, zero proper diagonal, n≥3. Not exact three-space minima, no global asymptotic or priority.
+- [Uniform finite-flat terminal bridge](reconstruction/uniform-flat-terminal-bridge-development/README.md): arbitrary flat dimension and certified convex occupancy minorants under joint polar bias for EVERY nonzero same-degree coefficient vector. Exact Gaussian multiplicity and relative covariance. The independently reviewed finite caps F5³≤48 and F7³≤144 give relative thresholds193/500 and211/500 under their larger explicit rank/dimension budgets. The public paper includes the independent quantifier clarification; earlier plane results remain valid at their own budgets. No sparse-data inverse, polylogarithmic iteration, integer transfer, global or new Lean claim.
+
+The new packets are separately independently reviewed; optional complete zeta, recursion and independent Gray enumeration uses C++20 and no solver or protected source. Exact integer dual checks and fixed witness verification are portable. Previous development packets and frozen v1.0.0 unchanged.

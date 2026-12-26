@@ -1,0 +1,109 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry,booktabs}
+\geometry{margin=.85in}\setlength{\emergencystretch}{3em}
+\newtheorem{theorem}{Theorem}\newtheorem{corollary}{Corollary}
+\title{Three-dimensional incidence certificates and convex supersaturation for four-progressions over $\mathbb F_5$}
+\author{Alexander Stephen Donahue\\Independent Researcher, Spokane, Washington\\ORCID 0009-0006-8168-9648}
+\date{26 December 2026; AI-assisted analytical and exact computational research}
+\begin{document}\maketitle
+\noindent MSC2020: 11B25, 11B30, 05B25, 90C05.
+\begin{abstract}We prove an explicit $42\le r_4(\mathbb F_5^3)\le48$ bracket using a verified witness and plane moments, without enumerating all subsets of the three-space. Joint plane statistics on four-sets and collinear triples give exact rational lower-bound certificates for three-space occupancies 49 through 65. A convex lower envelope extends to all dimensions at least three. When combined with the preceding mixed-triangle repair theorem it yields a stronger positive deficit floor $179/412580$ at pair density $1/5$ with zero proper diagonal count, and supplies a positive floor for pair densities above $(48/125)^2$. We do not claim exact three-space minima, historical novelty, a density-increment theorem, asymptotic decay, or a Lean result.\end{abstract}
+\section{Plane statistics and a three-space witness}
+Every four-element subset of a five-point affine line over $\mathbb F_5$ is a proper four-progression with exactly four ordered representations. Write $M(S)$ for the number of distinct such four-subsets and $T(S)$ for the number of distinct collinear triples. In the plane, $M=0$ iff all line occupancies are at most three. The preceding exact plane census and self-contained proof give $r_4(\mathbb F_5^2)=11$, and its exact minima $m_s$ for $s=0,\ldots,25$ have a convex interpolant $\phi$.
+
+We independently compute two additional finite tables. A recursive include/exclude enumeration branches at each of 25 points, pruning inclusion exactly when a line already has three points. Every progression-free set occurs once; the per-size counts reproduce the previous independent census. The maximum $T(S)$ among $M(S)=0$ and $|S|=s\le11$ is
+\[
+ u_s=(0,0,0,1,1,2,4,6,7,10,13,16).
+\]
+In a second exact computation, generate the 150 four-set masks and 300 collinear-triple masks from 30 affine lines. Initialize their indicator arrays at these masks and apply the subset zeta transform separately to the two arrays over all $2^{25}$ subsets. After processing a bit, each upper-half entry receives its corresponding lower-half entry, so by induction the resulting arrays count the contained masks exactly. The arrays have maxima 150 and 300, respectively. The resulting 170 feasible pairs $(s,m)=(|S|,M(S))$ store the minimum and maximum collinear triples and multiplicity of that pair. The $m=0$ slice independently matches the first table. The total is $2^{25}$; each size-$s$ aggregate four-set count is $150\binom{21}{s-4}$ for $s\ge4$. These checks are separate from the ambient three-space incidence proof below.
+
+A verified three-space witness, with $(x,y,z)$ encoded as $25x+5y+z$, is
+\[
+\begin{gathered}
+5,6,9,10,17,21,22,23,25,27,29,30,33,43,\\
+45,48,49,52,54,65,66,67,71,72,73,75,76,81,\\
+83,84,91,93,97,100,101,102,106,108,109,116,117,119.
+\end{gathered}
+\]
+It has 42 points, with all 775 affine lines of occupancy at most 3 and all 15500 proper ordered pairs checked independently. Bounded exchange search provides the witness, not an optimality proof. In this particular witness, for each pair of removed points, an outside point can be added only if every originally occupied three-point line through it meets the removal pair. Among $\binom{42}{2}=861$ removal pairs, 825 allow no individually admissible outside point and 36 allow one. Hence this fixed witness has no exchange to two distinct outside points after removing two. This does not exclude larger witnesses or other starting sets.
+\section{Upper bound from second and third plane moments}
+In $V=\mathbb F_5^3$ there are 31 distinct plane directions, five planes per parallel class, and 155 planes. Each point lies in 31 planes, each pair of distinct points in six planes. Every collinear triple belongs to six planes, every noncollinear triple to exactly one. The corresponding exact identities for $a=|A|$ are
+\[
+\sum_P s_P=31a,\quad \sum_P s_P(s_P-1)=6a(a-1),\quad
+\sum_P\binom{s_P}{3}=\binom a3+5T(A),\quad\sum_PT(A\cap P)=6T(A).
+\]
+\begin{theorem}$42\le r_4(\mathbb F_5^3)\le48$.\end{theorem}
+\begin{proof} The witness supplies the lower bound. Suppose $A$ is progression-free. Then each $s_P=|A\cap P|\le11$ and $a\le55$. For any parallel class, its deficits $d_P=11-s_P$ are nonnegative and sum to $t=55-a$. Hence $\sum_Pd_P^2\le31t^2$. The left side equals $155\cdot121-21\cdot31a+6a(a-1)$. For integers $a=50,\ldots,55$ this is strictly larger than $31(55-a)^2$ (equivalently a positive quadratic difference on this finite range).
+
+For $a=49$, the only nondecreasing parallel class occupancy tuples in $[0,11]^5$ summing to49 are
+\[
+\begin{gathered}
+(5,11,11,11,11),(6,10,11,11,11),(7,9,11,11,11),\\
+(7,10,10,11,11),(8,8,11,11,11),(8,9,10,11,11),\\
+(8,10,10,10,11),(9,9,9,11,11),\\
+(9,9,10,10,11),(9,10,10,10,10).
+\end{gathered}
+\]
+By the exact $u_s$ table, for every such class
+\[
+6\sum_P\binom{s_P}{3}-5\sum_P T(A\cap P)
+\ge 22\sum_Ps_P(s_P-1)-6430.
+\]
+The ten minimum integer slacks obtained by substituting $T\le u_s$ are $0,15,26,16,38,24,14,20,10,0$. Summing over 31 parallel classes, the left side is $6\binom{49}{3}=110544$ by the incidence identities; the right side is $22\cdot6\cdot49\cdot48-31\cdot6430=111134$, contradiction by 590. Thus $a\le48$.\end{proof}
+\section{Quantitative incidence linear program and checked duals}
+For unrestricted $A$ of size $a$, use the variables $x_{s,m,t}$ for its plane-profile counts, with $t$ allowed anywhere between the exact finite minimum and maximum for $(s,m)$. It suffices to use the endpoints as variables, since all constraints are linear in $t$. Introduce $y_b$ for counts of the parallel class occupancy partitions $b=(b_1\le\cdots\le b_5)$ of $a$, where $0\le b_i\le25$. All variables nonnegative, relaxing integrality. Then
+\[
+\begin{aligned}
+\sum_b y_b&=31,\\
+\sum_{m,t}x_{s,m,t}&=\sum_b y_b\#\{i:b_i=s\}\quad(0\le s\le25),\\
+\sum_{s,m,t}s(s-1)x_{s,m,t}&=6a(a-1),\\
+\sum_{s,m,t}\bigl(6\tbinom{s}{3}-5t\bigr)x_{s,m,t}&=6\tbinom a3.
+\end{aligned}
+\]
+Every actual set induces such a feasible vector: replace each interior triple count by a nonnegative convex combination of its two endpoints, preserving each constraint and objective. Every four-set lies on a line in exactly six planes, so the objective $\sum m x_{s,m,t}$ equals $6M(A)$.
+
+Let $v$ denote the integer 29-row-equation coefficient column for a variable and $c_v$ its objective coefficient ($m$ for plane profile or 0 for a parallel class). An exact integer vector $w$ and positive integer $D$ satisfying
+\[
+w\cdot v\le D c_v \quad\text{for all columns}
+\]
+certify $M(A)\ge\lceil w\cdot b_{\rm rhs}/(6D)\rceil$. Exploratory numerical LP only found candidates; the delivered JSON and standard-library integer checker verifies all 52,852 column inequalities across 17 sizes, then evaluates exact lower bounds. In particular $a=49$, $D=523$, certified plane objective $3540/523$, so $M\ge\lceil590/523\rceil=2$. The complete certified table is
+\[
+\begin{array}{c|rrrrrrrrr}
+a&49&50&51&52&53&54&55&56&57\\\hline
+M\ge&2&3&5&9&12&16&18&23&29\\
+a&58&59&60&61&62&63&64&65&\\\hline
+M\ge&35&42&49&59&69&80&90&102&
+\end{array}
+\]
+The lower bounds are not asserted attainable. No solver certificate for three-space exact optima is claimed.
+\section{Convex all-size and all-dimensional transfer}
+For $a\ge66$, subset averaging gives $M(A)\ge\lceil L_k\binom a4/\binom k4\rceil$ for any $49\le k\le65$, where $L_k$ is the table lower bound, by uniform $k$-subsets of $A$. All $0\le a\le125$ also have $M(A)\ge\lceil (155/6)\phi(a/5)\rceil$ by uniform plane sampling in the three-space and convex Jensen. Take the maximum of applicable lower bounds (zero for missing entries), with exact endpoint $M(V)=3875$. Their piecewise linear lower convex envelope $\psi$ is verified by exact rational slopes and supporting inequalities. Its nodes are
+\[
+\begin{gathered}
+(0,0),(48,0),(50,3),(51,5),(55,18),\\
+(56,23),(58,35),(60,49),(68,124),(80,310),\\
+(95,930),(99,1116),(100,1163),(101,1266),\\
+(113,2506),(115,2713),(116,2821),(120,3255),\\
+(125,3875).
+\end{gathered}
+\]
+In particular $\psi(z)\ge\max(0,\tfrac32(z-48),5z-257)$ throughout its domain.
+\begin{theorem} For every $A\subseteq\mathbb F_5^n$, $n\ge3$, relative density $\alpha$ and proper count $\Lambda_4^*(A)=\mathbb E_{x,h}1_{h\ne0}\prod_{j=0}^3 1_A(x+jh)$,
+\[
+\Lambda_4^*(A)\ge\frac{1-5^{-n}}{3875}\psi(125\alpha).
+\]
+\end{theorem}
+\begin{proof} Sample a uniform affine embedding of the three-space, whose occupancy has mean $125\alpha$. Uniformity of the ambient nonzero ordered pairs by affine symmetry gives expected proper count inside the three-space as $15500\Lambda_4^*/(1-5^{-n})$. Each contained four-set has four ordered representations, and convex Jensen gives expected count at least $4\psi(125\alpha)$. Divide.\end{proof}
+This is a fixed-density lower bound, positive at $\alpha>48/125$; it gives no decay as $n\to\infty$ beyond that fixed threshold.
+\section{Sharper finite-density mixed triangle deficit}
+Use the previously independently reviewed Mixed Triangle Stability theorem: for symmetric binary $K$ at pair density $p>0$ and closed-triangle deficit $\delta=1-t_{\triangle}/p^{3/2}$, an actual set $A$ satisfies $|\alpha^2-p|\le28\delta p$ and $|D(K)-\Lambda_4^*(A)|\le56\delta p$. If $D(K)=0$ and $\delta<1/28$, the new theorem implies
+\[
+56\delta p\ge c_3\psi\bigl(125\sqrt{(1-28\delta)p}\bigr),\qquad c_3=(1-5^{-n})/3875.
+\]
+The slope-$3/2$ lower affine segment gives a positive rational/expression lower floor for all $p>(48/125)^2$, using $\sqrt{1-28\delta}\ge1-28\delta$ and taking the minimum with $1/28$ for the larger regime. At $p=1/5$, use $\psi(z)\ge(5z-257)_+$, $\sqrt p>447/1000$, $c_3\ge4/15625$. It follows that
+\[
+\frac{56\delta}{5}\ge\frac4{15625}\left(625\frac{447}{1000}(1-28\delta)-257\right),\qquad
+\boxed{\delta\ge\frac{179}{412580}}.
+\]
+The positive-part form ensures the lower substitution remains valid when the bracket is negative. This bound is less than $1/28$, so the omitted large-deficit regime also satisfies it. The ratio to the earlier plane-derived $1/11788$ is exactly $179/35$. No premise deriving near saturation from actual additive spread is supplied; the floor is restricted to exact zero proper diagonal, stated pair density and dimensions at least three. It is not a density-increment or unrestricted quadratic mixing theorem.
+\end{document}

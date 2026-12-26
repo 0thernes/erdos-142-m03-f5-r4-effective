@@ -1,5 +1,9 @@
 # Changelog
 
+## Additional finite 3-space and uniform-flat analytical development - 2026-12-26
+
+- Added independently reviewed scoped F5³ incidence, convex supersaturation and uniform relative flat terminal bridge. No new Lean declarations or release.
+
 ## Unreleased development - 2026-12-26
 
 - Added independently reviewed relative high-rank quadratic affine-plane terminal at density 221/500, exact portable arithmetic and incidence controls; not a sparse increment or new global bound/Lean.

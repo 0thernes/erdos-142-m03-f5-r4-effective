@@ -1,0 +1,19 @@
+{
+  "authenticated_source_members": 37,
+  "independent_gray_full_subsets": 33554432,
+  "joint_profile_matches": 170,
+  "AP_free_profile_matches": 34,
+  "independent_dual_columns": 52852,
+  "all_cardinality_minorants": 126,
+  "hull_nodes": 19,
+  "plane_pair_incidence_checks": 7750,
+  "witness_lines": 775,
+  "witness_ordered_pairs": 15500,
+  "direct_two_removal_counts": {
+    "0": 825,
+    "1": 36
+  },
+  "mixed_deficit": "179/412580",
+  "original_replay": "PASS",
+  "scope": "rigorous finite lower bounds and bracket; no exact three-space optimum or global density decay"
+}
